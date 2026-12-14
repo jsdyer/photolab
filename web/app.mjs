@@ -24,6 +24,7 @@ const channels = {luma:'#326742',red:'#9b3b37',green:'#347a4c',blue:'#305a90'};
 let photo = null;
 let crop = null;
 let start = null;
+let samplePoint = null;
 let generation = 0;
 let batchGeneration = 0;
 let entries = [];
@@ -81,6 +82,7 @@ function setCrop(rectangle) {
 }
 
 function clear() {
+  clearSample();
   clearPrivacy();
   generation++;
   batchGeneration++;
@@ -111,6 +113,11 @@ async function load(filePromise, knownMetadata = null) {
     if (ticket !== generation) {bitmap.close();return;}
     photo?.bitmap.close();
     photo = {file, meta, bitmap};
+    clearSample();
+    for (const [axis, extent] of [['x', bitmap.width], ['y', bitmap.height]]) {
+      $('pixel-' + axis).max = extent - 1;
+      $('pixel-' + axis).value = Math.floor(extent / 2);
+    }
     openPrivacy(file);
     start = null;
     for (const button of $('inventory').querySelectorAll('button')) {
@@ -183,6 +190,16 @@ function drawOriginal() {
   g.strokeStyle = '#e6f7a9';
   g.lineWidth = 2;
   g.strokeRect(left,top,right-left,bottom-top);
+  if (samplePoint) {
+    g.beginPath();
+    g.arc((samplePoint.x + .5) * sx, (samplePoint.y + .5) * sy, 7, 0, Math.PI * 2);
+    g.lineWidth = 4;
+    g.strokeStyle = '#17211c';
+    g.stroke();
+    g.lineWidth = 2;
+    g.strokeStyle = '#fff';
+    g.stroke();
+  }
 }
 
 function renderPixels(canvas, width, height, mime, originalTones = false) {
@@ -263,10 +280,67 @@ function point(event) {
   };
 }
 
+function clearSample() {
+  samplePoint = null;
+  $('art-link').hidden = true;
+  $('art-link').removeAttribute('href');
+  $('pixel-code').textContent = '';
+  $('pixel-swatch').hidden = true;
+  $('pixel-swatch').width = 1;
+  $('pixel-x').value = $('pixel-y').value = '';
+}
+
+// Sample a single original pixel independently of resizing, edits and the crop overlay.
+function sampleOriginal(x, y) {
+  if (!photo) return;
+  x = Math.min(photo.bitmap.width - 1, Math.floor(x));
+  y = Math.min(photo.bitmap.height - 1, Math.floor(y));
+  samplePoint = {x, y};
+  $('pixel-x').value = x;
+  $('pixel-y').value = y;
+  const swatch = $('pixel-swatch');
+  const context = swatch.getContext('2d', {willReadFrequently:true});
+  context.clearRect(0, 0, 1, 1);
+  context.drawImage(photo.bitmap, x, y, 1, 1, 0, 0, 1, 1);
+  const rgba = context.getImageData(0, 0, 1, 1).data;
+  const hex = Array.from(rgba.slice(0, 3), n => n.toString(16).padStart(2, '0')).join('').toUpperCase();
+  const link = $('art-link');
+  link.hidden = swatch.hidden = !rgba[3];
+  if (rgba[3]) {
+    link.href = 'https://coolcode.ca/arttimeline/#colour=' + hex;
+    $('pixel-code').textContent = '#' + hex + (rgba[3] < 255 ? ' · alpha ignored' : '');
+    context.fillStyle = '#' + hex;
+    context.fillRect(0, 0, 1, 1);
+  } else {
+    link.removeAttribute('href');
+    $('pixel-code').textContent = 'Transparent pixel. Choose another point.';
+  }
+  drawOriginal();
+}
+
+$('sample-colour').addEventListener('click', () => {
+  if ($('pixel-x').reportValidity() && $('pixel-y').reportValidity()) {
+    sampleOriginal($('pixel-x').valueAsNumber, $('pixel-y').valueAsNumber);
+  }
+});
+for (const id of ['pixel-x', 'pixel-y']) {
+  $(id).addEventListener('keydown', event => {
+    if (event.key === 'Enter') $('sample-colour').click();
+  });
+  $(id).addEventListener('input', () => {
+    samplePoint = null;
+    $('art-link').hidden = $('pixel-swatch').hidden = true;
+    $('pixel-code').textContent = '';
+    $('art-link').removeAttribute('href');
+    if (photo) drawOriginal();
+  });
+}
+
 function drawDrag(event) {
   if (!start || event.pointerId !== start.id) return;
   const end = point(event);
-  if (Math.abs(start.x - end.x) < 2 && Math.abs(start.y - end.y) < 2) return;
+  if (!start.dragged && Math.hypot(event.clientX - start.clientX, event.clientY - start.clientY) < 4) return;
+  start.dragged = true;
   setCrop({x:Math.min(start.x,end.x),y:Math.min(start.y,end.y),width:Math.abs(start.x-end.x),height:Math.abs(start.y-end.y)});
 }
 
@@ -389,12 +463,15 @@ new ResizeObserver(drawHistogram).observe($('histogram'));
 $('original').addEventListener('pointerdown', event => {
   if (!photo || event.button !== 0 || !event.isPrimary) return;
   $('original').setPointerCapture(event.pointerId);
-  start = {...point(event),id:event.pointerId};
+  start = {...point(event),id:event.pointerId,clientX:event.clientX,clientY:event.clientY};
 });
 $('original').addEventListener('pointermove', drawDrag);
 $('original').addEventListener('pointerup', event => {
   drawDrag(event);
-  if (start?.id === event.pointerId) start = null;
+  if (start?.id === event.pointerId) {
+    if (!start.dragged) sampleOriginal(start.x, start.y);
+    start = null;
+  }
 });
 $('original').addEventListener('pointercancel', event => {if (start?.id === event.pointerId) start = null;});
 

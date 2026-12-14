@@ -1,7 +1,7 @@
 {
   "id": "photolab",
   "title": "Photo Lab",
-  "description": "Inspect photo metadata, compare file hashes, edit images and verify sanitized JPEG/PNG copies or a batch ZIP locally.",
+  "description": "Inspect metadata, edit and verify clean photos locally, or pick a pixel to find similar colours in Art Timeline.",
   "category": "field-kit",
   "tags": [
     "exif",
@@ -16,7 +16,10 @@
     "metadata",
     "sha256",
     "sanitization",
-    "content-credentials"
+    "content-credentials",
+    "colour picker",
+    "art timeline",
+    "hex"
   ],
   "icon": "camera",
   "url": "/photolab/",

@@ -4,7 +4,15 @@
 
 <!-- coolcode:guide -->
 Open JPEG or PNG photos to inspect EXIF, GPS, text and other metadata in the Privacy desk. Edit a selected photo, then export a copy: Photo Lab re-inspects the actual output and compares its SHA-256 and metadata with the original. For a group of photos, prepare a verified ZIP with neutral filenames. HEIC is identified but cannot be edited or sanitized here.
+Tap the original photo to sample a colour. Open the Art Timeline link to find three public-domain paintings from different decades. Only the six hex digits travel in the link.
 <!-- /coolcode:guide -->
+
+## Match a colour in Art Timeline
+
+Choose **Open Earthrise** or a local image. Tap the original, or enter zero-based column and row numbers and press **Read pixel**. Dragging still crops. Sampling reads the browser-decoded, orientation-corrected original at full resolution and ignores editor effects. It skips fully transparent pixels and uses the RGB values of partially transparent ones.
+
+The link opens a new tab at [Art Timeline](https://coolcode.ca/arttimeline/#colour=487189). Its fragment contains only the six-digit sRGB colour. Photo Lab sends no photo, coordinates or metadata. Clearing the selection or changing files removes the link. Art Timeline compares the colour locally and loads public-domain images from the Art Institute of Chicago.
+
 
 ## Inspect and compare
 

@@ -31,7 +31,7 @@
         <button type="button" id="sample">Open Earthrise</button>
         <button type="button" id="clear" hidden>Clear selection</button>
       </div>
-      <p class="muted">Earthrise, Apollo 8, 24 December 1968. <a href="https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/">NASA / Bill Anders</a>.</p>
+      <p class="muted">Tap the original photo to find paintings with a similar colour in Art Timeline. Try Earthrise, Apollo 8, 24 December 1968. <a href="https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/">NASA / Bill Anders</a>.</p>
       <p id="status" role="status">Ready.</p>
     </section>
     <section class="panel" id="collection" aria-labelledby="collection-heading" hidden>
@@ -44,9 +44,21 @@
       <section class="panel">
         <div class="row between"><h2 id="filename"></h2><span id="summary" class="mono"></span></div>
         <div class="views">
-          <div><h3>Original · drag to crop</h3><div class="canvas-zone"><canvas id="original" role="img" aria-label="Original photo and selected crop. Use the numeric fields for keyboard crop controls."></canvas></div></div>
+          <div><h3>Original · tap for colour, drag to crop</h3><div class="canvas-zone"><canvas id="original" role="img" aria-label="Original photo and selected crop. Use the numeric fields for keyboard crop and colour controls."></canvas></div></div>
           <div><h3 id="preview-heading">Export preview</h3><div class="canvas-zone"><canvas id="preview" role="img" aria-label="Preview of the cropped and resized image"></canvas></div></div>
         </div>
+        <section class="sampler" aria-labelledby="sample-title">
+          <h3 id="sample-title">Find this colour in a painting</h3>
+          <p>Tap the original or pick a pixel by column and row, starting at zero in the top left. Only the selected hex colour goes into the Art Timeline link. Your photo stays here.</p>
+          <div class="row">
+            <label>Column X<input type="number" min="0" id="pixel-x" required step="1"></label>
+            <label>Row Y<input type="number" min="0" id="pixel-y" required step="1"></label>
+            <button type="button" id="sample-colour">Read pixel</button>
+            <canvas id="pixel-swatch" height="1" width="1" aria-hidden="true" hidden></canvas>
+            <output class="mono" id="pixel-code" for="pixel-x pixel-y"></output>
+            <a id="art-link" target="_blank" rel="noopener noreferrer" hidden>Find paintings in Art Timeline ↗</a>
+          </div>
+        </section>
         <fieldset class="adjust"><legend>Light and colour</legend>
           <div class="fields">
             <label>Exposure<input type="range" id="exposure" min="-2" max="2" step="0.1" value="0"><output for="exposure" id="exposure-value">0</output></label>

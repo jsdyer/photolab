@@ -38,10 +38,34 @@ with sync_playwright() as playwright:
         assert "640 × 640" in page.locator("#summary").inner_text()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
+        # Tapping the original selects a real source pixel without changing the crop.
+        expect(page.locator("#art-link")).to_be_hidden()
+        page.wait_for_function("document.querySelector('#original').width > 1")
+        page.locator("#original").click()
+        link = page.locator("#art-link")
+        expect(link).to_have_attribute("href", re.compile(r"^https://coolcode.ca/arttimeline/#colour=[A-F0-9]{6}$"))
+        assert page.locator("#width").input_value() == "640"
+        assert page.locator("#pixel-code").inner_text() == "#" + link.get_attribute("href")[-6:]
+        page.locator("#pixel-x").fill("0")
+        expect(link).to_be_hidden()
+        page.locator("#pixel-y").fill("0")
+        page.locator("#pixel-y").press("Enter")
+        expect(link).to_be_visible()
+        expected = page.evaluate("""async () => {
+            const photo = new Image(); photo.src = './earthrise.jpg'; await photo.decode();
+            const ctx = document.createElement('canvas').getContext('2d');
+            ctx.drawImage(photo, 0, 0);
+            return Array.from(ctx.getImageData(0,0,1,1).data.slice(0,3),
+                x => x.toString(16).padStart(2,'0')).join('').toUpperCase();
+        }""")
+        assert link.get_attribute("href") == "https://coolcode.ca/arttimeline/#colour=" + expected
+
         page.locator("#file").set_input_files([
             ROOT / "tests/fixtures/exif.png", ROOT / "web/earthrise.jpg", ROOT / "README.md",
         ])
         expect(page.locator("#filename")).to_have_text("exif.png")
+        expect(link).to_be_hidden()
+        assert link.get_attribute("href") is None
         assert page.locator("#inventory tr").count() == 3
         summary = page.locator("#inventory-summary").inner_text()
         assert "2 of 3 files" in summary and "1 with EXIF coordinates" in summary
