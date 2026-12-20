@@ -1,5 +1,5 @@
 import {adjustPixels, histogram, inspect, maxBytes, normalizeCrop} from './image.mjs';
-
+import {printFrame} from './frames.mjs';
 import {hasGps, inventoryCsv} from './inventory.mjs';
 import {openPrivacy,setPrivacyFiles,clearPrivacy,verifyExport,privacyConfig,cleanEncodedExport} from './privacy-ui.mjs';
 
@@ -33,6 +33,46 @@ let analysis = null;
 let output = {width:0, height:0};
 let exporting = false;
 
+let selectedShape = 'full';
+const frameButtons = [...document.querySelectorAll('#shapes [data-frame]')];
+function frameFor(shape) {
+  return printFrame(photo.bitmap.width, photo.bitmap.height, shape,
+    $('portrait').checked, Number($('rotate').value) % 180 !== 0);
+}
+function updateFrames(shape) {
+  selectedShape = shape;
+  for (const button of frameButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.frame === selectedShape));
+    button.disabled = button.dataset.frame !== 'full' && !frameFor(button.dataset.frame);
+  }
+}
+function applyFrame(shape) {
+  if (!photo) return;
+  if (shape === 'full') return resetCrop();
+  const frame = frameFor(shape);
+  if (!frame) {
+    updateFrames(null);
+    $('frame-size').textContent = 'This shape needs more pixels. Try another shape or orientation.';
+    return;
+  }
+  $('lock').checked = true;
+  setCrop(frame,shape);
+}
+for (const button of frameButtons) button.addEventListener('click', () => applyFrame(button.dataset.frame));
+$('portrait').addEventListener('change', () => {
+  if (selectedShape && selectedShape !== 'full') applyFrame(selectedShape);
+  else if (photo) updateFrames(selectedShape);
+});
+
+function jumpTo(id) {
+  const section = $(id);
+  if (!section.matches('button')) section.tabIndex = -1;
+  section.focus({preventScroll:true});
+  section.scrollIntoView({block:'start'});
+}
+for (const button of document.querySelectorAll('[data-jump]')) {
+  button.addEventListener('click', () => jumpTo(button.dataset.jump));
+}
 function status(message, error = false) {
   $('status').textContent = message;
   $('status').classList.toggle('error', error);
@@ -68,13 +108,15 @@ function deriveSize(preferred, requested) {
 }
 
 function resetCrop() {
+  updateFrames('full');
   crop = {x:0,y:0,width:photo.bitmap.width,height:photo.bitmap.height};
   writeCrop();
   writeSize(fitSize(cropSize().width,cropSize().height,limitSide,limitSide,limitPixels));
   paintSoon();
 }
 
-function setCrop(rectangle) {
+function setCrop(rectangle,shape = null) {
+  updateFrames(shape);
   crop = normalizeCrop(rectangle, photo.bitmap.width, photo.bitmap.height);
   writeCrop();
   writeSize(fitSize(cropSize().width,cropSize().height,limitSide,limitSide,limitPixels));
@@ -96,6 +138,7 @@ function clear() {
   analysis = null;
   $('file').value = '';
   $('workbench').hidden = true;
+  $('stations').hidden = true;
   $('clear').hidden = true;
   for (const id of ['original','preview','histogram']) $(id).width = 1;
   status('Ready.');
@@ -124,6 +167,11 @@ async function load(filePromise, knownMetadata = null) {
       button.setAttribute('aria-pressed', String(entries[Number(button.dataset.index)]?.file === file));
     }
     $('workbench').hidden = false;
+    $('stations').hidden = false;
+    document.querySelector('[data-jump="collection-heading"]').hidden = $('collection').hidden;
+    document.querySelector('[data-jump="bulk-title"]').hidden = !entries.length;
+    $('portrait').checked = bitmap.height > bitmap.width;
+    $('lock').checked = true;
     $('filename').textContent = file.name;
     $('summary').textContent = meta.format + ' · ' + bitmap.width + ' × ' + bitmap.height + ' px · ' + formatBytes(file.size);
     $('digest').textContent = '';
@@ -137,6 +185,7 @@ async function load(filePromise, knownMetadata = null) {
     renderMetadata();
     resetCrop();
     status('Photo opened. Changes apply to the export copy.');
+    jumpTo('stations');
   } catch (error) {
     if (ticket === generation) {
       $('clear').hidden = !photo;
@@ -187,7 +236,7 @@ function drawOriginal() {
   g.fillRect(0,bottom,size.width,size.height-bottom);
   g.fillRect(0,top,left,bottom-top);
   g.fillRect(right,top,size.width-right,bottom-top);
-  g.strokeStyle = '#e6f7a9';
+  g.strokeStyle = '#ffd367';
   g.lineWidth = 2;
   g.strokeRect(left,top,right-left,bottom-top);
   if (samplePoint) {
@@ -269,6 +318,9 @@ function paintSoon() {
     analysis = histogram(g.getImageData(0,0,size.width,size.height).data);
     drawHistogram();
     $('export-size').textContent = number.format(output.width) + ' × ' + number.format(output.height) + ' px';
+    const sizes = 'Crop ' + number.format(crop.width) + ' × ' + number.format(crop.height) +
+      ' px · Export ' + $('export-size').textContent;
+    if ($('frame-size').textContent !== sizes) $('frame-size').textContent = sizes;
   });
 }
 
@@ -452,7 +504,11 @@ $('mirror').addEventListener('change', paintSoon);
 let previousAngle = 0;
 $('rotate').addEventListener('change', () => {
   const angle = Number($('rotate').value);
-  if ((angle - previousAngle) % 180) writeSize({width:output.height, height:output.width});
+  if ((angle - previousAngle) % 180) {
+    writeSize({width:output.height, height:output.width});
+    $('portrait').checked = !$('portrait').checked;
+    updateFrames(selectedShape);
+  }
   previousAngle = angle;
   paintSoon();
 });

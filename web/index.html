@@ -7,42 +7,75 @@
   <meta name="description" content="Inspect, crop, compare and export photos in your browser. Your images stay on your device.">
   <title>Photo Metadata Viewer and Remover · CoolCode</title>
   <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
+  <link rel="stylesheet" href="./darkroom.css">
+  <script type="module" src="./app.mjs?v=frame"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/photolab/">
 </head>
 <body>
   <header class="mast">
     <div class="wrap">
-      <nav><a class="brand" href="https://coolcode.ca/"><b>&gt;_</b> CoolCode.ca</a><span>Local image tools</span></nav>
+      <nav><a class="brand" href="https://coolcode.ca/">← CoolCode.ca</a><a href="#about-exports">Privacy &amp; exports</a></nav>
       <div class="hero">
-        <div><h1>Photo Lab.</h1><p>Inspect what your camera recorded. Adjust light and colour, rotate or flip, crop and export a clean copy.</p></div>
-        <p class="local">Image processing stays in this tab. CoolCode counts page opens by tool ID. The counter receives no photos or metadata.</p>
+        <div>
+          <p class="overline">JPEG &amp; PNG · Local darkroom</p>
+          <h1>Photo Lab</h1>
+          <p>Inspect camera data, frame a print, adjust colour and export a copy with metadata removed.</p>
+        </div>
+        <div class="rangefinder" aria-hidden="true"></div>
       </div>
     </div>
   </header>
   <main class="wrap">
     <section class="panel drop" id="drop" aria-labelledby="choose-label">
-      <h2 id="choose-label">Open or drop photos</h2>
-      <p class="muted" id="file-limits">Choose up to 100 JPEG or PNG files. HEIC can be identified, but is not edited or sanitized here. Each can be up to 48 MiB and 52 megapixels.</p>
-      <div class="row">
-        <input type="file" id="file" multiple accept="image/jpeg,image/png,image/heic,image/heif,.jpg,.jpeg,.png,.heic,.heif" aria-label="Choose JPEG or PNG" hidden>
-        <button type="button" class="primary" id="choose">Choose photos</button>
-        <button type="button" id="sample">Open Earthrise</button>
-        <button type="button" id="clear" hidden>Clear selection</button>
+      <div class="open">
+        <h2 id="choose-label">Open or drop photos</h2>
+        <p class="local">Your photos and their metadata stay in this tab. CoolCode counts page opens by tool ID.</p>
+        <div class="row">
+          <input type="file" id="file" multiple accept="image/jpeg,image/png,image/heic,image/heif,.jpg,.jpeg,.png,.heic,.heif" aria-label="Choose JPEG or PNG" hidden>
+          <button type="button" class="primary" id="choose">Choose photos</button>
+          <button type="button" id="clear" hidden>Clear selection</button>
+        </div>
+        <p class="muted" id="file-limits">Up to 100 JPEG or PNG files, 48 MiB and 52 megapixels each. HEIC identification only.</p>
+        <p id="status" role="status">Ready.</p>
       </div>
-      <p class="muted">Tap the original photo to find paintings with a similar colour in Art Timeline. Try Earthrise, Apollo 8, 24 December 1968. <a href="https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/">NASA / Bill Anders</a>.</p>
-      <p id="status" role="status">Ready.</p>
+      <aside class="example">
+        <div class="earth" aria-hidden="true"></div>
+        <div>
+          <p class="overline">Try the sample</p>
+          <h2>Earthrise</h2>
+          <p>Pick a colour from the original to find a painting in Art Timeline.</p>
+          <button type="button" id="sample">Open Earthrise</button>
+        </div>
+        <p class="credit">Apollo 8 · 24 December 1968 · <a href="https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/">NASA / Bill Anders</a></p>
+      </aside>
     </section>
-    <section class="panel" id="collection" aria-labelledby="collection-heading" hidden>
-      <div class="row between"><h2 id="collection-heading">Photo inventory</h2><button type="button" id="inventory-download">Download inventory CSV</button></div>
-      <p class="muted" id="inventory-summary"></p>
-      <div class="inventory-scroll"><table><thead><tr><th scope="col">File</th><th scope="col">Stored pixels</th><th scope="col">Camera</th><th scope="col">Capture time</th><th scope="col">GPS</th></tr></thead><tbody id="inventory"></tbody></table></div>
-      <p class="muted">Open a filename to edit that photo. The CSV records whether coordinates are present and leaves the coordinates themselves out.</p>
-    </section>
+    <div id="stations" hidden role="navigation" aria-label="Photo Lab tools">
+      <button type="button" data-jump="filename">Editor</button>
+      <button type="button" data-jump="collection-heading" hidden>Inventory</button>
+      <button type="button" data-jump="light">Light &amp; colour</button>
+      <button type="button" data-jump="sizing">Export</button>
+      <button type="button" data-jump="privacy-title">Privacy desk</button>
+      <button type="button" data-jump="bulk-title" hidden>Batch ZIP</button>
+      <button type="button" data-jump="choose">Open another</button>
+    </div>
     <div id="workbench" hidden>
       <section class="panel">
         <div class="row between"><h2 id="filename"></h2><span id="summary" class="mono"></span></div>
+        <section class="presets" aria-label="Crop presets">
+          <div class="row" id="shapes">
+            <strong>Frame</strong>
+            <button type="button" data-frame="full">Full photo</button>
+            <button type="button" data-frame="1:1">Square</button>
+            <button type="button" data-frame="3:2">4 × 6</button>
+            <button type="button" data-frame="7:5">5 × 7</button>
+            <button type="button" data-frame="5:4">8 × 10</button>
+            <button type="button" data-frame="16:9">16:9</button>
+            <label class="check"><input type="checkbox" id="portrait">Portrait</label>
+          </div>
+          <p class="muted">Choose a shape to centre the largest matching crop. Print sizes set proportions only.</p>
+          <p class="mono" id="frame-size" role="status"></p>
+        </section>
         <div class="views">
           <div><h3>Original · tap for colour, drag to crop</h3><div class="canvas-zone"><canvas id="original" role="img" aria-label="Original photo and selected crop. Use the numeric fields for keyboard crop and colour controls."></canvas></div></div>
           <div><h3 id="preview-heading">Export preview</h3><div class="canvas-zone"><canvas id="preview" role="img" aria-label="Preview of the cropped and resized image"></canvas></div></div>
@@ -59,7 +92,7 @@
             <a id="art-link" target="_blank" rel="noopener noreferrer" hidden>Find paintings in Art Timeline ↗</a>
           </div>
         </section>
-        <fieldset class="adjust"><legend>Light and colour</legend>
+        <fieldset class="adjust" id="light"><legend>Light and colour</legend>
           <div class="fields">
             <label>Exposure<input type="range" id="exposure" min="-2" max="2" step="0.1" value="0"><output for="exposure" id="exposure-value">0</output></label>
             <label>Contrast<input type="range" id="contrast" min="-100" max="100" step="1" value="0"><output for="contrast" id="contrast-value">0</output></label>
@@ -68,6 +101,7 @@
           </div>
           <div class="row"><label class="check"><input type="checkbox" id="compare-tones"> Preview original tones</label><button type="button" id="reset-tones">Reset light and colour</button></div>
         </fieldset>
+        <h3 id="sizing">Crop, resize &amp; export</h3>
         <div class="row"><label>Rotation<select id="rotate"><option value="0">Original orientation</option><option value="90">90° clockwise</option><option value="180">180°</option><option value="270">90° counterclockwise</option></select></label><label class="check"><input type="checkbox" id="mirror"> Flip horizontally in the output</label></div>
         <div class="fields">
           <label>Crop X <input type="number" id="x" min="0" step="1"></label>
@@ -102,6 +136,12 @@
       </div>
     </div>
 
+    <section class="panel" id="collection" aria-labelledby="collection-heading" hidden>
+      <div class="row between"><h2 id="collection-heading">Photo inventory</h2><button type="button" id="inventory-download">Download inventory CSV</button></div>
+      <p class="muted" id="inventory-summary"></p>
+      <div class="inventory-scroll"><table><thead><tr><th scope="col">File</th><th scope="col">Stored pixels</th><th scope="col">Camera</th><th scope="col">Capture time</th><th scope="col">GPS</th></tr></thead><tbody id="inventory"></tbody></table></div>
+      <p class="muted">Open a filename to edit that photo. The CSV records whether coordinates are present and leaves the coordinates themselves out.</p>
+    </section>
     <section class="panel privacy" id="privacy-desk" hidden aria-labelledby="privacy-title">
       <div class="row between"><div><p class="eyebrow">INSPECT · VERIFY · COMPARE</p><h2 id="privacy-title">Privacy desk</h2></div><span id="privacy-file" class="mono"></span></div>
       <p id="privacy-overview"></p>
@@ -130,7 +170,8 @@
         <div class="table-scroll"><table><thead><tr><th>Input</th><th>Result</th><th>Output / reason</th></tr></thead><tbody id="bulk-results"></tbody></table></div>
       </section>
     </section>
-    <details class="panel"><summary>Privacy and export details</summary><p>Photo Lab inspects supported metadata containers and decodes pixels locally. Every clean export is scanned again before download. The check requires a complete JPEG/PNG structure with no EXIF, XMP, IPTC, comments/text, C2PA or unknown metadata containers. Basic image structure and colour/rendering parameters remain. It does not inspect visible personal information or steganography. JPEG fills transparent regions in white. Export dimensions are capped at 8,192 pixels per side and 24 megapixels. A JSON report may include sensitive GPS coordinates present in the original. <a href="https://www.w3.org/TR/png/">PNG specification</a> · <a href="https://spec.c2pa.org/specifications/specifications/2.3/specs/C2PA_Specification">C2PA specification</a>.</p></details>
+    <details class="panel" id="about-exports"><summary>Privacy and export details</summary><p>Photo Lab inspects supported metadata containers and decodes pixels locally. Every clean export is scanned again before download. The check requires a complete JPEG/PNG structure with no EXIF, XMP, IPTC, comments/text, C2PA or unknown metadata containers. Basic image structure and colour/rendering parameters remain. It does not inspect visible personal information or steganography. JPEG fills transparent regions in white. Export dimensions are capped at 8,192 pixels per side and 24 megapixels. A JSON report may include sensitive GPS coordinates present in the original. <a href="https://www.w3.org/TR/png/">PNG specification</a> · <a href="https://spec.c2pa.org/specifications/specifications/2.3/specs/C2PA_Specification">C2PA specification</a>.</p></details>
+    <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></small></p>
   </main>
   <footer><div class="wrap"><span>CoolCode · Photo Lab</span><a href="https://github.com/jsdyer/photolab">Source code</a> <a href="https://coolcode.ca/report/?tool=photolab" referrerpolicy="no-referrer">Report an issue</a></div></footer>
 </body>

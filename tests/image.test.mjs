@@ -2,6 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {histogram, inspect, normalizeCrop} from '../web/image.mjs';
+import {printFrame} from '../web/frames.mjs';
+
+test('print frames centre whole pixels and handle portrait, rotation and small photos', () => {
+  const wide = {x:0,y:64,width:640,height:512};
+  assert.deepEqual(printFrame(640,640,'5:4'),wide);
+  assert.deepEqual(printFrame(640,640,'5:4',true),{x:64,y:0,width:512,height:640});
+  assert.deepEqual(printFrame(640,640,'5:4',false,true),{x:64,y:0,width:512,height:640});
+  assert.deepEqual(printFrame(640,640,'5:4',true,true),wide);
+  assert.deepEqual(printFrame(107,81,'7:5'),{x:1,y:3,width:105,height:75});
+  assert.equal(printFrame(15,8,'16:9'),null);
+});
 
 test('reads the fixture PNG dimensions and its selected EXIF and GPS tags', async () => {
   const png = await readFile(new URL('./fixtures/exif.png', import.meta.url));

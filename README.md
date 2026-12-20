@@ -7,6 +7,14 @@ Open JPEG or PNG photos to inspect EXIF, GPS, text and other metadata in the Pri
 Tap the original photo to sample a colour. Open the Art Timeline link to find three public-domain paintings from different decades. Only the six hex digits travel in the link.
 <!-- /coolcode:guide -->
 
+## Frame a print
+
+Open a local photo or choose **Open Earthrise** to try the sample. Use **4 × 6**, **5 × 7**, **8 × 10**, **Square** or **16:9** to centre the largest whole-pixel crop in those proportions. Check **Portrait** for a tall export. These are shapes only. Check the export dimensions before printing.
+
+Choosing a shape resets the export dimensions within the image limits and locks the aspect ratio. Drag on the original or edit the crop coordinates for a custom frame. **Full photo** restores the complete image. The original file stays untouched.
+
+Use the toolbar to go straight to the privacy desk, adjustments or export settings. With multiple files you can also jump to the inventory or batch ZIP.
+
 ## Match a colour in Art Timeline
 
 Choose **Open Earthrise** or a local image. Tap the original, or enter zero-based column and row numbers and press **Read pixel**. Dragging still crops. Sampling reads the browser-decoded, orientation-corrected original at full resolution and ignores editor effects. It skips fully transparent pixels and uses the RGB values of partially transparent ones.

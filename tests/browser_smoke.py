@@ -13,7 +13,18 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-url = sys.argv[1]
+if len(sys.argv) > 1:
+    url = sys.argv[1]
+else:
+    import atexit
+    from functools import partial
+    from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+    from threading import Thread
+    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(ROOT / "dist")))
+    Thread(target=server.serve_forever, daemon=True).start()
+    atexit.register(server.shutdown)
+    url = f"http://127.0.0.1:{server.server_port}/"
+
 
 def png_chunks(data):
     assert data[:8] == b"\x89PNG\r\n\x1a\n"
@@ -37,6 +48,26 @@ with sync_playwright() as playwright:
         expect(page.locator("#filename")).to_have_text(re.compile("Earthrise"))
         assert "640 × 640" in page.locator("#summary").inner_text()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+        # Crops preserve the selected shape after rotation and reset cleanly.
+        page.locator('[data-frame="5:4"]').click()
+        expect(page.locator('#y')).to_have_value("64")
+        expect(page.locator('#out-height')).to_have_value("512")
+        page.locator('#portrait').check()
+        expect(page.locator('#x')).to_have_value("64")
+        expect(page.locator('#out-width')).to_have_value("512")
+        page.locator('#rotate').select_option("90")
+        expect(page.locator('#portrait')).not_to_be_checked()
+        expect(page.locator('#out-width')).to_have_value("640")
+        page.locator('[data-frame="16:9"]').click()
+        expect(page.locator('#out-height')).to_have_value("360")
+        page.locator('#rotate').select_option("0")
+        page.locator('[data-frame="full"]').click()
+        expect(page.locator('#height')).to_have_value("640")
+        page.locator('[data-jump="privacy-title"]').click()
+        expect(page.locator('#privacy-title')).to_be_focused()
+        page.locator('[data-jump="filename"]').click()
+        expect(page.locator('#filename')).to_be_focused()
 
         # Tapping the original selects a real source pixel without changing the crop.
         expect(page.locator("#art-link")).to_be_hidden()
@@ -136,6 +167,7 @@ with sync_playwright() as playwright:
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.locator("#clear").click()
         assert page.locator("#workbench").is_hidden() and page.locator("#collection").is_hidden() and page.locator("#privacy-desk").is_hidden()
+        expect(page.locator("#stations")).to_be_hidden()
         assert not errors, errors
         page.close()
 print("Verified photo inventory, editor, metadata removal, hash comparisons and batch ZIP at 390px and 1200px.")
