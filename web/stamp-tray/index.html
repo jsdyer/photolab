@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'self'">
+<meta name="description" content="Separate a stamp scan into straightened images. Check perforations against a ruler, trace Canadian postmarks and print an inventory on your device.">
+<title>Stamp Tray · Scan and measure stamps · CoolCode</title>
+<link rel="canonical" href="https://coolcode.ca/photolab/stamp-tray/">
+<link rel="icon" href="./postal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./tray.css">
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<script type="module" src="./tray.mjs"></script>
+</head>
+<body>
+<header>
+  <nav><a href="../">← Photo Lab</a><a href="https://coolcode.ca/">CoolCode.ca</a><a href="#help">Scanning tips</a></nav>
+  <div class="hero"><div>
+    <h1><img width="74" height="74" src="./postal.svg" alt=""> Stamp Tray</h1>
+    <p>Scan a page of stamps, straighten each one and print an inventory.</p>
+    <small>Photos stay in this tab · No account · No ads · <a href="/about/">How CoolCode works</a></small>
+  </div>
+  <div>
+    <input type="file" id="file" accept="image/jpeg,image/png" hidden aria-label="Choose a scan">
+    <div class="row"><button id="open" class="primary">Open a scan</button><button id="sample">Reset sample</button></div>
+    <small>Or drop a JPEG or PNG here · <span id="limit">48</span> MiB limit</small>
+  </div></div>
+</header>
+<main>
+  <noscript>Enable JavaScript to process scans locally. <a href="/postmarkplaces/">Search postal histories</a></noscript>
+  <p role="status" id="status">Opening six illustrated examples…</p>
+  <div class="bench">
+    <section class="desk">
+      <div class="row split"><h2>01 &nbsp; The scan</h2><strong id="count"></strong></div>
+      <canvas id="sheet" width="1440" height="1024" aria-label="Stamp sheet. Use the numbered buttons below or tap a stamp."></canvas>
+      <p id="instruction">Tap a stamp to inspect it. The sample includes a 100 mm ruler.</p>
+      <div id="numbers" class="row" role="group" aria-label="Crops"></div>
+      <div class="row tools"><button id="add" aria-pressed="false">＋ Add crop</button><button id="ruler" aria-pressed="false">Mark ruler</button><button id="undo" hidden>Cancel</button></div>
+      <div class="row tune"><label>Distance (mm) <input type="number" id="mm" inputmode="decimal" min="0.1" step="any" max="10000" value="100"></label>
+        <span id="scale"></span><button id="clearScale">Clear scale</button></div>
+      <details><summary>Enter coordinates</summary>
+        <p id="limits"></p>
+        <div class="fields">
+          <label>First X<input type="number" step="any" id="x1" min="0"></label>
+          <label>First Y<input type="number" step="any" id="y1" min="0"></label>
+          <label>Second X<input type="number" step="any" id="x2" min="0"></label>
+          <label>Second Y<input type="number" step="any" id="y2" min="0"></label>
+        </div>
+        <div class="row"><button id="applyRuler">Use ruler points</button><button id="applyBox">Add rectangle</button></div>
+        <p role="status" id="pointError"></p>
+      </details>
+      <details><summary>Detection settings</summary>
+        <p>Use a plain backing with a little space between stamps. Raise contrast to ignore more background. A new detection pass replaces your crops and labels.</p>
+        <div class="row"><label>Backing<select id="backing"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+          <label>Contrast <output id="cutValue"></output><input id="cut" type="range" min="15" max="235" step="5"></label><button id="detect">Detect again</button></div>
+      </details>
+    </section>
+    <section class="desk card">
+      <div class="row split"><h2>02 &nbsp; <span id="index">Your crop</span></h2>
+        <div class="row"><button id="prev" aria-label="Previous crop">←</button><button id="next" aria-label="Next crop">→</button></div></div>
+      <p id="empty" hidden>No shapes found. Add a crop using two opposite corners, or adjust detection settings.</p>
+      <div id="choice">
+        <div class="lightbox"><canvas id="crop" aria-label="Straightened preview with estimated perforation markers"></canvas></div>
+        <div id="figures">
+          <div><small>Crop size ≈</small><strong id="size"></strong></div>
+          <div><small>Top / 20 mm</small><strong id="top"></strong></div>
+          <div><small>Left / 20 mm</small><strong id="left"></strong></div>
+        </div>
+        <p id="reading"></p>
+        <details><summary>Adjust crop &amp; angle</summary>
+          <div class="fields">
+            <label>Centre X<input type="number" id="x" step="any"></label><label>Centre Y<input type="number" id="y" step="any"></label>
+            <label>Width (px)<input type="number" id="w" step="1"></label><label>Height (px)<input type="number" id="h" step="1"></label>
+          </div>
+          <label>Clockwise angle in the scan (°)<input id="angle" type="number" step="0.1" min="-180" max="180"></label>
+          <div class="row"><button id="rotate">Turn 90°</button><button id="expand">Widen 4 px</button><button id="revert">Restore crop</button><button id="remove">Remove</button></div>
+        </details>
+        <label>Label<input id="label" type="text" maxlength="140" autocomplete="off"></label>
+        <div class="fields"><label>Postmark place<input id="office" type="text" maxlength="100" autocomplete="off"></label><label>Date on mark<input id="date" type="text" maxlength="10" autocomplete="off" placeholder="YYYY-MM-DD"></label></div>
+        <p id="dateNote"></p>
+        <a id="lookup" target="_blank" rel="noreferrer" hidden>Match in Postmark Places →</a>
+        <p class="hint">Opening the finder shares only the place and date with CoolCode in the link. Leave unknown details blank.</p>
+        <label>Notes<input id="notes" type="text" maxlength="600" autocomplete="off"></label>
+        <div class="row split"><label class="check"><input type="checkbox" id="checked"> Crop checked</label><button id="single">Save PNG</button></div>
+      </div>
+    </section>
+  </div>
+  <aside id="story">
+    <strong>Two cancellations, one name, two offices</strong>
+    <p>Compare stamps 1 and 2 in Postmark Places. On May 16, 1911, one office became Murrayville and another took the Langley Prairie name. Try just 1911-05 for both matches. Stamp 6 has a different puzzle. Was Meat Cove open that day?</p>
+    <a href="/postmarkplaces/records/names/langley-prairie/" target="_blank" rel="noreferrer">Read the two office histories →</a>
+  </aside>
+  <section class="desk pack">
+    <h2>03 &nbsp; Inventory</h2>
+    <p id="summary"></p>
+    <div class="row"><button id="bundle" class="primary">Download ZIP</button><button id="csv">Save CSV</button><button id="print">Print inventory</button></div>
+    <p role="status" id="progress"></p>
+    <p>Every crop is included. The ZIP holds named PNGs without measurement marks, a CSV and a JSON file. In <a href="/collectorcatalogue/" target="_blank" rel="noreferrer">Collector Catalogue →</a>, merge the JSON to start a shelf. Save edited scans before leaving. Labels and notes are included in your exports.</p>
+    <div id="album"></div>
+  </section>
+  <details id="help" class="desk"><summary>Scanning, measurements &amp; sources</summary>
+    <p>Put separate stamps and a metric ruler on the same plane. Scan on a matte, contrasting background at 600 dpi or more if possible. Keep the edges clear. Do not tape collectibles down. Shadows, printed borders, touching objects and photos taken at an angle can spoil detection. Check each outline.</p>
+    <p>Choose <b>Mark ruler</b>. Tap two known positions as far apart as possible, then enter the distance in millimetres. The scale assumes square pixels. Distances follow the crop edges, including a narrow margin. If the scale is unknown, skip this step.</p>
+    <p>The cyan dots mark apparent holes. Divide 20 mm by the average spacing between successive holes to estimate perforations per 2 cm. Each edge needs at least seven clear, regularly spaced recesses. A dash means no reliable estimate. Uneven or torn edges, cuts through teeth and printed marks may mislead it. Always compare with a physical gauge. This tool cannot establish authenticity or value.</p>
+    <p>All stamps, designs and cancellation dates here are fictional examples. The postal histories are from <a href="/postmarkplaces/">Postmark Places</a>, including Canadian archival records and regional histories. See <a href="https://github.com/jsdyer/photolab#stamp-tray">the method and limits</a> or try the <a href="/collectorcatalogue/stampshelf/">1892 dealer’s challenge</a>.</p>
+    <p>Processing uses your browser. Only the page counter and shared navigation use the site. The stamp files, measurements and inventory are never uploaded. A saved crop still shows any identifying detail on its face.</p>
+  </details>
+</main>
+<footer>By Jeffrey Dyer · <a href="https://github.com/jsdyer/photolab">Source on GitHub</a> · <a href="/topics/make-and-test/">Make &amp; Test</a> · <a href="/report/?tool=photolab">Report a problem</a></footer>
+</body>
+</html>

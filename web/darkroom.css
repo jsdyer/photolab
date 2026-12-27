@@ -100,3 +100,5 @@ input:not([type=checkbox]),select { font-size:1rem; min-height:2.7rem; backgroun
   .adjust { padding-inline:.7rem; }
   .presets .row strong { width:100%; }
 }
+
+.hero .tray-link{margin-top:1.1rem;font-size:.97rem;line-height:1.6}.hero .tray-link a{display:inline-block;color:var(--lime);font-weight:750;padding-right:.4rem}

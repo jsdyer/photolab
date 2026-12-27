@@ -168,6 +168,67 @@ with sync_playwright() as playwright:
         page.locator("#clear").click()
         assert page.locator("#workbench").is_hidden() and page.locator("#collection").is_hidden() and page.locator("#privacy-desk").is_hidden()
         expect(page.locator("#stations")).to_be_hidden()
+        page.locator('a[href$="stamp-tray/"]').click()
+        expect(page.locator("#count")).to_have_text("6 crops")
+        expect(page.locator("#lookup")).to_have_attribute("href", re.compile(r"Langley\+Prairie&date=1911-05-15#finder$"))
+        expect(page.locator("#top")).to_have_text("≈ 10")
+        assert abs(float(page.input_value("#angle")) + 7) < 0.4
+        page.click("#next")
+        expect(page.locator("#date")).to_have_value("1911-05-17")
+        expect(page.locator("#left")).to_have_text("≈ 12")
+        page.locator(".card summary").click()
+        w, h = page.input_value("#w"), page.input_value("#h")
+        page.click("#rotate")
+        assert page.input_value("#w") == h and page.input_value("#h") == w
+        page.click("#revert")
+        assert page.input_value("#w") == w
+        page.check("#checked")
+        page.fill("#notes", "From shelf 2")
+        page.fill("#label", "../Maple")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        with page.expect_download() as saved:
+            page.click("#bundle")
+        with zipfile.ZipFile(saved.value.path()) as z:
+            assert z.testzip() is None
+            assert len(z.namelist()) == 8
+            rows = list(csv.DictReader(io.StringIO(z.read("stamp-tray.csv").decode())))
+            assert len(rows) == 6
+            assert rows[1]["Review"] == "Checked" and rows[1]["Image"] == "002-maple.png"
+            assert rows[1]["Left per 20 mm"] == "12"
+            assert b"IHDR" in png_chunks(z.read(rows[1]["Image"]))
+            entries = json.loads(z.read("collector-catalogue.json"))["entries"]
+            assert "From shelf 2" in entries[1]["note"] and entries[1]["year"] == ""
+        page.emulate_media(media="print")
+        assert page.locator("#album figure").count() == 6 and not page.locator("#sheet").is_visible()
+        page.emulate_media(media="screen")
+        page.click("#clearScale")
+        expect(page.locator("#top")).to_have_text("—")
+        page.click("#ruler")
+        for x in (120, 1320):
+            rect = page.locator("#sheet").bounding_box()
+            page.locator("#sheet").click(position={"x": rect["width"]*x/1440, "y": rect["height"]*956/1024})
+        assert 11.85 < float(page.inner_text("#scale").split()[0]) < 12.15
+        page.click("#add")
+        for x in (.2, .5):
+            rect = page.locator("#sheet").bounding_box()
+            page.locator("#sheet").click(position={"x": rect["width"]*x, "y": rect["height"]*x})
+        expect(page.locator("#count")).to_have_text("7 crops")
+        page.once("dialog", lambda dialog: dialog.accept())
+        page.click("#remove")
+        expect(page.locator("#count")).to_have_text("6 crops")
+        # Bring back the original illustrated page as an ordinary PNG, without its scale or labels.
+        scan = page.evaluate("""async () => {
+          const {drawSample}=await import('./sample.mjs');
+          return drawSample().toDataURL().split(',')[1];
+        }""")
+        import base64
+        page.once("dialog", lambda dialog: dialog.accept())
+        page.set_input_files("#file", {"name":"scan.png","mimeType":"image/png","buffer":base64.b64decode(scan)})
+        expect(page.locator("#status")).to_contain_text("Local scan")
+        expect(page.locator("#count")).to_have_text("6 crops")
+        assert not page.input_value("#label")
+        assert page.locator("#lookup").is_hidden() and page.locator("#story").is_hidden()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert not errors, errors
         page.close()
-print("Verified photo inventory, editor, metadata removal, hash comparisons and batch ZIP at 390px and 1200px.")
+print("Verified photo inventory, editor, metadata removal, hash comparisons, batch ZIP and Stamp Tray at 390px and 1200px.")
