@@ -577,3 +577,37 @@ $('export').addEventListener('click', async () => {
     $('export').disabled = false;
   }
 });
+
+// Use the same pixel renderer as Download. The full-resolution edited copy
+// exists only while this same-origin view is open.
+const desk = $('proof-desk');
+desk.addEventListener('close', () => {
+  $('proof-body').replaceChildren();
+  $('proof').disabled = false;
+});
+$('proof').addEventListener('click', () => {
+  if (!photo || desk.open) return;
+  const original = photo;
+  const paper = {'3:2':'4x6','7:5':'5x7','5:4':'8x10','1:1':'4x4'}[selectedShape] || '4x6';
+  const frame = document.createElement('iframe');
+  frame.title = 'Measure trim and preview the current edit';
+  frame.src = './printproof/';
+  frame.addEventListener('load', async () => {
+    if (!desk.open || !frame.isConnected || photo !== original) return;
+    const canvas = document.createElement('canvas');
+    try {
+      renderPixels(canvas,output.width,output.height,'image/jpeg');
+      await frame.contentWindow.useEditedPhoto(canvas,paper);
+    } catch {
+      if (frame.isConnected) {
+        desk.close();
+        status('Could not open this print preview. Try a smaller export size.', true);
+      }
+    } finally {
+      canvas.width = 1;
+    }
+  }, {once:true});
+  $('proof').disabled = true;
+  desk.showModal();
+  $('proof-body').replaceChildren(frame);
+});

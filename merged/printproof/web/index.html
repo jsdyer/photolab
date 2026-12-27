@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-CA" data-theme="cobalt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="{{DESCRIPTION}}">
+  <title>Photo lab crop test and print border calculator · CoolCode</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+  {{VISIT_COUNTER}}
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell"><a class="back-editor" href="../">← Photo Lab</a><a href="{{SOURCE_URL}}">Source &amp; instructions</a></header>
+  <main id="main" class="shell">
+    <div class="intro">
+      <h1>{{TITLE}}</h1>
+      <div><p>{{DESCRIPTION}}</p>{{COMMITMENTS}}</div>
+    </div>
+    <noscript>Turn on JavaScript to draw the chart and process your photos.</noscript>
+    <fieldset id="work" aria-label="Print Proof workspace">
+      <div class="steps" role="group" aria-label="Choose a step">
+        <button data-step="test" aria-pressed="true"><b>1</b> Test print</button>
+        <button data-step="measure" aria-pressed="false"><b>2</b> Measure</button>
+        <button data-step="pad" aria-pressed="false"><b>3</b> Pad photos</button>
+      </div>
+      <div class="grid">
+        <figure>
+          <div class="bar">
+            <span id="type" class="mono">Test chart</span>
+            <button id="enlarge" class="light" aria-label="Enlarge preview">Enlarge +</button>
+          </div>
+          <div class="stage"><canvas id="canvas" role="img" aria-label="Photo lab test chart"></canvas></div>
+          <div class="comparison" role="group" aria-label="Photo preview" hidden>
+            <button data-view="fill" aria-pressed="false">Fill paper</button>
+            <button data-view="pad" aria-pressed="true">Padded</button>
+            <button data-view="jpeg" aria-pressed="false">Saved JPEG</button>
+          </div>
+          <figcaption><span id="spec"></span><span id="key"></span></figcaption>
+        </figure>
+        <section class="panel" aria-label="Print controls">
+          <div id="test">
+            <h2>Make a test print</h2>
+            <p>Order one copy with your usual lab settings. Use the same paper size, orientation and crop option for your next order.</p>
+            <div class="pair">
+              <label>Paper size<select id="size"></select></label>
+              <label>Orientation<select id="orientation"><option>Landscape</option><option>Portrait</option></select></label>
+            </div>
+            <div id="dimensions" class="pair" hidden>
+              <label>Short side (in)<input type="number" step=".01" id="short" value="4"></label>
+              <label>Long side (in)<input type="number" step=".01" id="long" value="6"></label>
+            </div>
+            <button id="chart" class="primary">Download test JPEG ↓</button>
+            <p class="fine">Keep the whole image in the lab’s preview. Print the downloaded file at the chosen size.</p>
+            <button class="text" id="try">Try a sample trim on a picture →</button>
+          </div>
+          <div id="measure" hidden>
+            <h2>Read the four edges</h2>
+            <p>Hold the print with the lighthouse upright. On each edge, enter the <strong>lowest number with a full black bar</strong>. Ignore clipped bars.</p>
+            <div id="edges" class="pair"></div>
+            <div class="actions"><button id="sample" class="text">Example</button><button class="text" id="zero">Set all to zero</button></div>
+            <p id="example" class="fine"></p>
+            <button id="next" class="primary">Preview padded photos →</button>
+          </div>
+          <div id="pad" hidden>
+            <h2>Keep the full frame</h2>
+            <p id="summary"></p><p class="fine" id="advice"></p>
+            <div class="actions">
+              <button id="choose" class="primary">Choose photos…</button>
+              <button id="clear" class="text" hidden>Clear photos</button>
+              <input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+            </div>
+            <p id="limits" class="fine"></p>
+            <label id="queue" hidden>Selected photo<select id="photos"></select></label>
+            <div class="pair">
+              <label>Extra inset (mm)<input id="extra" type="number" step="0.1" min="0" inputmode="decimal"></label>
+              <label>Border colour<input id="colour" type="color" value="#ffffff"></label>
+            </div>
+            <p id="result" role="status"></p>
+            <p id="quality" class="fine"></p>
+            <button id="single" class="primary">Save padded JPEG ↓</button>
+            <button id="batch" hidden>Download all as ZIP ↓</button>
+          </div>
+          <div class="presets"><button id="manage">Lab presets</button><span id="current"></span></div>
+          <p id="status" role="status"></p>
+        </section>
+      </div>
+    </fieldset>
+    <dialog id="big" aria-label="Enlarged preview"><form method="dialog"><button>Close ×</button></form>
+      <div class="scroll"><canvas id="detail" role="img" aria-label="Full resolution preview"></canvas></div>
+    </dialog>
+    <dialog id="labs" aria-labelledby="lab-title">
+      <form method="dialog"><button>Close ×</button></form>
+      <h2 id="lab-title">Lab presets</h2>
+      <p id="values"></p>
+      <p>Save this size, trim, extra inset and colour in this browser. Photos stay out of presets.</p>
+      <label>Shop and print setting<input id="name" type="text" maxlength="60" placeholder="e.g. Halifax gloss, borderless"></label>
+      <button id="save" class="primary">Save new preset</button>
+      <label>Saved presets<select id="saved"></select></label>
+      <div class="actions"><button id="load">Use preset</button><button class="text" id="remove">Delete…</button></div>
+      <p id="feedback" role="status"></p>
+    </dialog>
+    <!-- common-use-links -->
+    <section class="notes" aria-label="Printing tips">
+      <details><summary>How do I read the chart?</summary>
+        <p>Each black bar starts at its number of millimetres from the nearest edge of the digital image. If 0 and 1 are missing, 2 is sliced and 3 is whole, enter 3. Zoom in on the test image to compare. The number is a conservative estimate in the file, rounded up to the next whole bar.</p>
+        <p>If all the bars are clipped, the test is out of range. Check the size and crop option or ask your lab for its trim specification. If the lab added a white border, check the order settings before applying any correction.</p></details>
+      <details><summary>What changes in my photo?</summary>
+        <p>Fill paper centres your picture and crops it to the paper shape. The estimated loss includes that crop and the measured edge trim. Padded fits the full image inside the remaining rectangle, leaving your extra inset on each side plus any space from a different aspect ratio. The red overlay appears only in the previews.</p>
+        <p>Print runs can vary. Try a second test, keep the largest reading on each side and allow extra room for important details. Matching your photo’s orientation to the test reduces unused space. To intentionally crop first, use <a href="https://coolcode.ca/photolab/">Photo Lab</a>.</p></details>
+      <details><summary>Privacy and output quality</summary>
+        <p>Print Proof processes photos locally in this tab. It sends no files, filenames or measurements to a server. Only presets you choose to save persist in this browser. Clearing site data removes them.</p>
+        <p>The original stays untouched. Each new JPEG uses the displayed pixel grid. Transparent areas take the border colour. The browser re-encodes the image and may change fine details or colours. It does not copy original EXIF tags. Convert RAW or HEIC images first.</p></details>
+    </section>
+  </main>
+  <footer class="shell"><span>By Jeffrey Dyer</span><span>Part of <a href="https://coolcode.ca/">CoolCode.ca</a> · {{ISSUE_LINK}}</span></footer>
+</body>
+</html>

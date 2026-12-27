@@ -8,7 +8,7 @@
   <title>Photo Metadata Viewer and Remover · CoolCode</title>
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./darkroom.css">
-  <script type="module" src="./app.mjs?v=frame"></script>
+  <script type="module" src="./app.mjs?v=printproof"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/photolab/">
 </head>
@@ -22,6 +22,7 @@
           <h1>Photo Lab</h1>
           <p>Inspect camera data, frame a print, adjust colour and export a copy with metadata removed.</p>
           <p class="tray-link"><a href="./stamp-tray/">Try Stamp Tray →</a> Split a scan, measure perforations and trace postmarks.</p>
+          <a class="proof-link" href="./printproof/">Printing photos? Make a test sheet in Print Proof →</a>
         </div>
         <div class="rangefinder" aria-hidden="true"></div>
       </div>
@@ -118,6 +119,7 @@
           <label class="check"><input type="checkbox" id="lock" checked> Keep crop aspect ratio</label>
           <button type="button" id="reset">Reset crop and size</button>
           <button type="button" class="primary" id="export">Download clean image</button>
+          <button type="button" id="proof">Check print borders</button>
           <p class="muted" id="export-size"></p>
         </div>
       </section>
@@ -175,5 +177,11 @@
     <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></small></p>
   </main>
   <footer><div class="wrap"><span>CoolCode · Photo Lab</span><a href="https://github.com/jsdyer/photolab">Source code</a> <a href="https://coolcode.ca/report/?tool=photolab" referrerpolicy="no-referrer">Report an issue</a></div></footer>
+  <dialog id="proof-desk" aria-labelledby="proof-title">
+    <div class="proof-bar"><strong id="proof-title">Print Proof · Edited copy</strong>
+      <form method="dialog"><button type="submit" autofocus>Back to edit</button></form>
+    </div>
+    <div id="proof-body"></div>
+  </dialog>
 </body>
 </html>

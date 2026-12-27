@@ -6,6 +6,7 @@
 Open JPEG or PNG photos to inspect EXIF, GPS, text and other metadata in the Privacy desk. Edit a selected photo, then export a copy: Photo Lab re-inspects the actual output and compares its SHA-256 and metadata with the original. For a group of photos, prepare a verified ZIP with neutral filenames. HEIC is identified but cannot be edited or sanitized here.
 Tap the original photo to sample a colour. Open the Art Timeline link to find three public-domain paintings from different decades. Only the six hex digits travel in the link.
 In Stamp Tray, open the two Langley Prairie cancellations in Postmark Places. The name moved to a different office between May 15 and May 17, 1911. Scan your own stamps with a ruler or print an inventory of the six illustrations.
+Try the 5 × 7 frame and choose Check print borders. The crop and colours carry into Print Proof. Enter the measured trim from your lab or load a saved lab preset.
 <!-- /coolcode:guide -->
 
 ## Stamp Tray
@@ -85,3 +86,9 @@ Run `python3 scripts/build.py` and `node --test tests/*.test.mjs`. The static bu
 The model tests cover real EXIF/GPS fixtures, PNG text/XMP/decompression/CRCs, JPEG metadata before and after image scan data, malformed inputs, HEIC limits, duplicate metadata fields, SHA-256 and ZIP structure. GitHub Actions additionally checks actual browser-encoded output, GPS removal, downloaded hashes, mixed-file batch ZIPs and the existing editing workflow at 390px and 1200px before GitHub Pages publication.
 
 Format references: [PNG specification](https://www.w3.org/TR/png/) · [C2PA technical specification](https://spec.c2pa.org/specifications/specifications/2.3/specs/C2PA_Specification).
+
+## Print Proof
+
+[Open the calibration sheet](https://coolcode.ca/photolab/printproof/) or send a copy from the editor. The embedded view reads a rendered canvas in the same tab. Closing it releases the copy and leaves the current edit open. Private photos, filenames and metadata never enter a link. The existing preset storage key remains unchanged. Generate a numbered test JPEG, measure all four edges and export a padded copy or ZIP.
+
+The [print workflow](merged/printproof/README.md) builds locally with the editor. Run `python3 scripts/build.py` and `python3 tests/print_workflow.py` in addition to the editor checks. The publishing workflow runs both suites.

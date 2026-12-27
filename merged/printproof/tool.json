@@ -1,0 +1,27 @@
+{
+  "id": "printproof",
+  "title": "Print Proof",
+  "description": "Measure how much a photo lab trims from each edge. Print a test JPEG, preview the crop and save padded copies of your photos.",
+  "category": "field-kit",
+  "tags": [
+    "photography",
+    "printing",
+    "photo lab",
+    "borderless",
+    "crop",
+    "JPEG",
+    "calibration",
+    "4x6",
+    "padding",
+    "batch"
+  ],
+  "icon": "camera",
+  "url": "/printproof/",
+  "source": "https://github.com/jsdyer/printproof",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "local",
+    "detail": "Your measurements and photos stay in the browser. Save a lab preset on this device if you choose."
+  }
+}

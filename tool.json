@@ -1,7 +1,7 @@
 {
   "id": "photolab",
   "title": "Photo Lab",
-  "description": "Inspect and edit photos locally, match colours in Art Timeline or turn a page of stamps into a measured inventory.",
+  "description": "Edit photos locally, check metadata, match colours with Art Timeline, test print borders or measure stamps from a scan.",
   "category": "field-kit",
   "tags": [
     "exif",
@@ -25,7 +25,13 @@
     "perforation gauge",
     "philately",
     "Collector Catalogue",
-    "Postmark Places"
+    "Postmark Places",
+    "Print Proof",
+    "photo lab",
+    "trim",
+    "test prints",
+    "padding",
+    "borders"
   ],
   "icon": "camera",
   "url": "/photolab/",
@@ -34,7 +40,7 @@
   "access": "browser",
   "data_info": {
     "mode": "local",
-    "detail": "Files stay in your browser. JPEG/PNG exports are re-inspected for metadata; Content Credentials detection does not validate signatures. The included Earthrise photograph comes from NASA."
+    "detail": "Files stay in your browser. Photo Lab checks exported metadata. Content Credentials detection does not verify signatures. Print Proof uses measured trim and saves presets on request. Earthrise is from NASA."
   },
   "use_cases": [
     {

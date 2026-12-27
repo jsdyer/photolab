@@ -40,6 +40,11 @@ jobs:
           test -x "$CHROMIUM_PATH"
           python3 -m http.server 8000 --bind 127.0.0.1 --directory dist &
           python3 tests/browser_smoke.py http://127.0.0.1:8000/
+          python3 tests/print_workflow.py
+          cd merged/printproof
+          python3 -m unittest discover -s tests -v
+          node --test tests/*.test.mjs
+          CHROMIUM="$CHROMIUM_PATH" python3 tests/browser_smoke.py
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
