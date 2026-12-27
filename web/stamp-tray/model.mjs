@@ -138,9 +138,16 @@ export function readGauge({data,width:w,height:h}, axis, light, threshold, pixel
   return {holes:holes.map(h=>h.p),value:round(20*pixelsPerMM/pitch)};
 }
 
+export function finderDate(raw) {
+  if (!raw) return true;
+  if (!/^\d{4}(-\d{2}(-\d{2})?)?$/.test(raw)) return false;
+  const iso=raw+({4:'-01-01',7:'-01',10:''}[raw.length]||'');
+  return iso>='1700-01-01' && iso<='1981-12-31' && !isNaN(Date.parse(iso)) &&
+    new Date(iso).toISOString().slice(0,10)===iso;
+}
 export function postmark(office, date) {
   const query=new URLSearchParams({name:office.trim()});
-  if(/^\d{4}(-\d\d){0,2}$/.test(date)) query.set('date',date);
+  if(date && finderDate(date)) query.set('date',date);
   return office.trim()?'https://coolcode.ca/postmarkplaces/?'+query+'#finder':'';
 }
 export function filename(i,label) {

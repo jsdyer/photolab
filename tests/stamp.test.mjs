@@ -52,6 +52,9 @@ test('Check known perforation spacing at two resolutions and withhold on short o
 test('Only the cancellation goes to the finder. Exports preserve notes and avoid formula cells and path segments',()=>{
   assert.equal(postmark('Langley Prairie','1911-05-17'),'https://coolcode.ca/postmarkplaces/?name=Langley+Prairie&date=1911-05-17#finder');
   assert.equal(postmark('','1911-05-17'),'');
+  for (const invalid of ['2024-05-30','1911-02-29','1500','1911-13']) {
+    assert.equal(postmark('Dartmouth',invalid),'https://coolcode.ca/postmarkplaces/?name=Dartmouth#finder');
+  }
   const item={id:'item',label:'../Pêlly/',office:'Murrayville',date:'1912',size:'23 × 25 mm',notes:' =x & "y"',checked:true,top:12,side:'',x:1,y:2,w:300,h:500,angle:-3.2};
   item.file=filename(2,item.label);
   assert.equal(item.file,'003-pelly.png');

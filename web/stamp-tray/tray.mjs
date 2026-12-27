@@ -1,6 +1,6 @@
 import {inspect,maxBytes} from '../image.mjs';
 import {makeZip} from '../privacy.mjs';
-import {settings,separate,physical,readGauge,inside,postmark,inventory,catalogue,filename} from './model.mjs';
+import {settings,separate,physical,readGauge,inside,postmark,finderDate,inventory,catalogue,filename} from './model.mjs';
 import {drawSample,sample,ruler} from './sample.mjs';
 
 const $=id=>document.getElementById(id);
@@ -113,11 +113,9 @@ function pickMode(next=''){
     'Tap a stamp to inspect it. '+(synthetic?'The sample includes a 100 mm ruler.':'Choose Mark ruler to set the scale.');
 }
 function identify(box){
-  const raw=box.date.trim(), dateOkay=/^\d{4}(-\d{2}(-\d{2})?)?$/.test(raw);
-  const iso=raw+({4:'-01-01',7:'-01',10:''}[raw.length]||'');
-  const valid=!raw || (dateOkay && !isNaN(Date.parse(iso)) && new Date(iso).toISOString().slice(0,10)===iso);
-  $('dateNote').textContent=valid?'':'Use a year, YYYY-MM or YYYY-MM-DD. The finder will search by place alone.';
-  const link=postmark(box.office, valid?raw:'');
+  const raw=box.date.trim();
+  $('dateNote').textContent=finderDate(raw)?'':'Postmark Places covers 1700–1981. Use YYYY, YYYY-MM or YYYY-MM-DD within those years to filter. Your inventory keeps this date. The finder will search by place alone.';
+  const link=postmark(box.office,raw);
   if(link)$('lookup').href=link;else $('lookup').removeAttribute('href');
   $('lookup').hidden=!link;
 }
