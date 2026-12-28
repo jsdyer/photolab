@@ -7,7 +7,14 @@ Open JPEG or PNG photos to inspect EXIF, GPS, text and other metadata in the Pri
 Tap the original photo to sample a colour. Open the Art Timeline link to find three public-domain paintings from different decades. Only the six hex digits travel in the link.
 In Stamp Tray, open the two Langley Prairie cancellations in Postmark Places. The name moved to a different office between May 15 and May 17, 1911. Scan your own stamps with a ruler or print an inventory of the six illustrations.
 Try the 5 × 7 frame and choose Check print borders. The crop and colours carry into Print Proof. Enter the measured trim from your lab or load a saved lab preset.
+Open Illusion Lab and line up a distant lighthouse with your hand. Double the distance to the lighthouse, then use Move prop to restore the effect. After the shoot, open the photo in the editor.
 <!-- /coolcode:guide -->
+
+## Illusion Lab
+
+[Plan a forced perspective photo](https://coolcode.ca/photolab/illusionlab/) before opening an image. Try the [lighthouse at twice its original distance](https://coolcode.ca/photolab/illusionlab/#scene=coast&far=150), try the six challenges or save a shot card as a PNG. Use Open it in Photo Lab on the card to return to the file chooser. The planner does not read or transfer a photo.
+
+Keep scenes in `merged/illusionlab/web/config.mjs`. Follow the [section guide](merged/illusionlab/README.md) to add examples. From the repository root run `python3 scripts/build.py`, `node --test tests/*.test.mjs` and `python3 tests/browser_smoke.py`. In `merged/illusionlab` run the Python and Node tests and both browser checks. Push reviewed changes to Photo Lab main. The existing Pages workflow publishes the combined build. Verify the saved link above and the return to the editor on a phone. This section has no collector and retains the `illusionlab` counter.
 
 ## Stamp Tray
 

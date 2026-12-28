@@ -45,6 +45,11 @@ jobs:
           python3 -m unittest discover -s tests -v
           node --test tests/*.test.mjs
           CHROMIUM="$CHROMIUM_PATH" python3 tests/browser_smoke.py
+          cd ../illusionlab
+          node --test tests/*.test.mjs
+          python3 -m unittest discover -s tests -v
+          python3 tests/browser_smoke.py
+          python3 tests/challenge_smoke.py
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

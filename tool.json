@@ -1,7 +1,7 @@
 {
   "id": "photolab",
   "title": "Photo Lab",
-  "description": "Edit photos locally, check metadata, match colours with Art Timeline, test print borders or measure stamps from a scan.",
+  "description": "Plan a forced perspective shot, edit photos locally, check metadata, sample colours, measure stamps or preview print borders.",
   "category": "field-kit",
   "tags": [
     "exif",
@@ -31,7 +31,12 @@
     "trim",
     "test prints",
     "padding",
-    "borders"
+    "borders",
+    "Illusion Lab",
+    "forced perspective",
+    "shot planner",
+    "optical illusions",
+    "camera distance"
   ],
   "icon": "camera",
   "url": "/photolab/",
@@ -40,7 +45,7 @@
   "access": "browser",
   "data_info": {
     "mode": "local",
-    "detail": "Files stay in your browser. Photo Lab checks exported metadata. Content Credentials detection does not verify signatures. Print Proof uses measured trim and saves presets on request. Earthrise is from NASA."
+    "detail": "Files stay in your browser. Photo Lab checks exported metadata. Content Credentials detection does not verify signatures. Print Proof uses measured trim and saves presets on request. Earthrise is from NASA. Illusion Lab uses a geometric model and editable scene dimensions."
   },
   "use_cases": [
     {

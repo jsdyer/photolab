@@ -9,7 +9,8 @@ target = ROOT / "dist"
 if target.exists():
     shutil.rmtree(target)
 shutil.copytree(ROOT / "web", target)
-proof = ROOT / "merged/printproof"
-subprocess.run([sys.executable, str(proof / "scripts/build.py")], check=True)
-shutil.copytree(proof / "dist", target / "printproof")
-print("Built Photo Lab and Print Proof.")
+for slug in ("printproof", "illusionlab"):
+    section = ROOT / "merged" / slug
+    subprocess.run([sys.executable, str(section / "scripts/build.py")], check=True)
+    shutil.copytree(section / "dist", target / slug)
+print("Built Photo Lab, Print Proof and Illusion Lab.")

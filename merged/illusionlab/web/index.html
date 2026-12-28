@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en-CA" data-theme="lagoon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="referrer" content="no-referrer">
+  <title>Forced Perspective Photography Planner · CoolCode</title>
+  <link rel="icon" href="./lens.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+  {{VISIT_COUNTER}}
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+  <a class="skip" href="#main">Skip to planner</a>
+  <header>
+    <a href="../">← Photo Lab</a>
+    <nav aria-label="Illusion Lab"><a href="#card">Shot card</a><a href="#method">How it works</a></nav>
+  </header>
+  <main id="main">
+    <div class="mast">
+      <div class="lockup"><img src="./lens.svg" alt="" width="60" height="60"><h1>{{TITLE}}</h1></div>
+      <div class="intro"><p>Plan a forced perspective photograph. Choose a scene, try a challenge or check your own composition.</p>
+        {{COMMITMENTS}}
+      </div>
+    </div>
+    <noscript><p>Enable JavaScript for the interactive diagrams. To try the photograph by hand, see the worked example below.</p></noscript>
+    <p id="loading" role="status">Preparing your shot…</p>
+    <section id="planner" aria-label="Plan your photograph" hidden>
+      <div class="scenes">
+        <div class="scene-head">
+          <span class="eyebrow" id="mode-label">Choose a scene</span>
+          <button type="button" id="reset">Reset scene</button>
+          <button type="button" id="challenges" aria-pressed="false">Try 6 challenges</button>
+        </div>
+        <div id="presets" role="group" aria-label="Example setups"></div>
+      </div>
+      <div class="desk">
+        <div id="preview" class="viewer">
+          <div class="strip">
+            <div class="view-tabs" role="group" aria-label="View">
+              <button id="camera" aria-pressed="true">Camera</button><button id="side" aria-pressed="false">Side view</button>
+            </div>
+            <button id="align" aria-pressed="false" aria-controls="photo-controls">Check photo</button>
+            <label class="guides"><input type="checkbox" id="guides"> Guides</label>
+          </div>
+          <div id="photo-controls" hidden>
+            <div class="row">
+              <button id="pick-photo">Choose a photo</button>
+              <input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+              <label id="strength" hidden>Diagram opacity<input type="range" id="opacity" min="0" max="100" value="65"></label>
+              <button id="remove-photo" hidden>Remove</button>
+            </div>
+            <p id="photo-note" role="status">Select a JPG, PNG or WebP to compare with the drawing. The photo stays in this tab and is excluded from links, print and PNG.</p>
+          </div>
+          <div class="art">
+            <img id="reference" hidden alt="">
+            <svg id="photo" role="img" aria-label="Camera view" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="sky" x2="0" y2="1">
+                  <stop stop-color="#50b5c8"/><stop offset=".64" stop-color="#b8e6dc"/><stop offset="1" stop-color="#ffcb90"/>
+                </linearGradient>
+                <linearGradient id="ocean" x2="0" y2="1">
+                  <stop stop-color="#50c2ba"/><stop offset="1" stop-color="#175575"/>
+                </linearGradient>
+                <g id="pine"><path d="M-2 0v-12h-18l8-17h-4l9-17h-4L0-72 11-46H7l9 17h-4l8 17H2V0z"/></g>
+                <g id="coast-subject">
+                  <path fill="#15354b" d="M-.4-100h.8v5h-.8zM-8-91 0-97l8 6Z"/>
+                  <path fill="#f44c32" d="M-7-91 0-97v6Z"/>
+                  <path fill="#fcdf77" stroke="#16354b" stroke-width="1.2" d="M-5.5-91h11v9h-11z"/>
+                  <path d="M-2-91v9m4-9v9m-12-4v5M-7-86v5m14-5v5m3-5v5m-20-5h20" stroke="#15354b" fill="none" stroke-width=".7"/>
+                  <path fill="#173547" d="M-11-82h22v3h-22z"/>
+                  <path fill="#fcf5db" d="M-7-79H7L15 0H-15z"/>
+                  <path fill="#f75838" d="M-7-79H7l1.5 15h-17zm-3 30h20l1.5 15h-23zm-3 30h26L15 0H-15z"/>
+                  <path fill="#182e4b" fill-opacity=".19" d="M.5-79H7L15 0H2z"/>
+                  <path fill="#143448" d="M-2-60h3v6h-3zm0 31h3v6h-3zm-1 29v-11a3 3 0 0 1 6 0V0zM-17-2h34v2h-34z"/>
+                </g>
+                <g id="coast-prop">
+                  <path fill="#ca6646" d="M-40 7q36-19 55-10l17 4-51 18Z"/>
+                  <path fill="#fa9e69" d="M-73 9Q-60 14-50 7L-31-4q17-3 13 4h64q7 2 2 7L19 20Q-3 31-26 31h-25l-25 8z"/>
+                  <path fill="#ffca91" d="M-35 0h81q6 2 3 6L4 8l-22-1-19-3Z"/>
+                  <path fill="#d7704f" d="M-56 25q44 6 79-7L4 28q-13 5-47 4l-15 4Z"/>
+                  <path fill="none" stroke="#b95740" stroke-width="1.2" d="M-25 13Q-17 13-11 7m-26 16q8-10 18-10M7 12l34-3"/>
+                  <path fill="#193a4c" d="M-54 2l7 38-390 170v-148z"/>
+                  <path fill="#f2593e" d="M-80 5l26-6 9 41-26 10z"/>
+                  <path fill="none" stroke="#ffad6d" stroke-width="1.3" d="M-75 6l10 40M-69 4l9 40m-4-42 9 40m-3-41 9 39"/>
+                </g>
+                <g id="hiker-subject">
+                  <path fill="#142f47" d="M-12-1l4-47h16L18-2l-7 2-10-31L-5 0h-12v-2zm-6-64c0-13 10-11 14-8l3 22-17 2Z"/>
+                  <path fill="#f85d36" d="M-9-76q10-5 18 0l12 10 8-15 6 4-10 22q-2 3-6 1l-9-7 2 19h-23l1-20-10 23-6-3z"/>
+                  <path fill="#ffc283" d="M-6-89h14v8l-4 6h-8zM30-80l3-8 5 2-3 9-6-3m-55 38-1 7 5 1 2-6z"/>
+                  <path fill="#122f40" d="M-7-90h15v4h-6l-2 3v3h-6z"/>
+                  <path fill="#ffc34b" d="M-10-88Q-10-100 0-100Q9-100 9-88Z"/>
+                  <path stroke="#ffc34b" d="M-10-89h22" stroke-width="3"/>
+                </g>
+                <g id="hiker-prop">
+                  <path fill="none" stroke="#f7a32c" stroke-width="12" d="M40 15q49-9 35 29-6 17-35 20z"/>
+                  <path fill="#ffcd53" d="M-50 0h100v58q0 20-19 21h-62q-19-2-19-21Z"/>
+                  <path fill="#e8832e" d="M-50 0h18v52q2 25 21 27h-20q-19-2-19-21Z"/>
+                  <path fill="#fff8dd" d="M-50 0h100v6h-100z"/>
+                  <path fill="#173b4e" d="M-30 57 0 20l9 14 6-6 17 29z"/>
+                  <path fill="#fff8dd" d="M0 20 11 37 1 34l-6 4-4-7z"/>
+                </g>
+                <g id="tree-subject">
+                  <path fill="#6e3a23" d="M-3 0v-38h6V0z"/>
+                  <path fill="#12394a" d="M0-100 19-63H12l15 23h-9l17 24h-70l17-24h-9l15-23h-7Z"/>
+                  <path fill="#177068" d="M0-100v84h-35l17-24h-9l15-23h-7z"/>
+                  <path fill="#69d0a6" d="M0-100-5-74l-12 7zM-10-61l-3 13-13 7z"/>
+                </g>
+                <g id="tree-prop">
+                  <rect x="-50" width="100" height="16" fill="#ee552e" rx="2"/>
+                  <path d="M-50 4h97v9h-97" fill="#ffeabd"/>
+                  <rect x="-46" y="16" width="97" height="19" fill="#1f344b" rx="3"/>
+                  <path d="M51 20h-87v11h87" fill="#ffdfa2"/>
+                  <path d="M-25 20h10v20l-5-5-5 5Z" fill="#ec532d"/>
+                </g>
+                <g id="coast-land">
+              <rect width="900" height="360" fill="url(#sky)"/>
+              <circle cx="673" cy="156" r="88" fill="#ffe483"/>
+              <g fill="#fff2d1">
+                <path d="M-35 114h84q24-29 57-20 38-66 92-1 45-3 50 21h57q12 0 15 7H-35z"/>
+                <path d="M606 176h74q11-20 46-18 24-43 76-14 32-1 41 17h57v22H606z"/>
+              </g>
+              <path fill="#3b8e9c" d="M0 236l102-63 61 28 90-46 126 76 34-15 91 32 48-29 61 11 49-25 75 21 85-37 78 15v97H0Z"/>
+              <path fill="#226470" d="M0 217l114 10 65 30 76-12 77 14 54 20 78-17 55 8 63-31 50 27 107-17 62-38 99 15v74H0Z"/>
+              <g fill="#123f50">
+                <path d="M0 211l117 36 70 34 124 19H0zm900 12-159 39-117 38h276z"/>
+                <use href="#pine" x="20" y="230"/><use href="#pine" x="53" y="246"/><use href="#pine" x="92" y="256"/><use href="#pine" x="118" y="270"/>
+                <use href="#pine" x="799" y="266"/><use href="#pine" x="826" y="257"/><use href="#pine" x="873" y="252"/>
+              </g>
+              <path d="M301 160q13-6 20 7 14-14 28-8M345 122q9-4 15 5 10-8 16-5M734 99q11-6 20 8 12-13 23-9" fill="none" stroke="#16384d" stroke-linecap="round" stroke-width="4"/>
+              <path fill="url(#ocean)" d="M0 300h900v300H0z"/>
+              <path stroke="#9de3c8" stroke-linecap="round" stroke-width="5" d="M0 309h173m19 0h27m549-1h132M50 365h163m32 0h41M764 411h150M88 452h186M707 355h89M192 527h64m398-54h220m-34 36h70" opacity=".65"/>
+              <path stroke="#ffda71" stroke-width="6" stroke-linecap="round" d="M635 313h76m-60 12h41m-63 13h58m14 0h34m-76 14h51m-103 16h87m-30 19h80m-111 31h75M680 442h30m-104 16h66m-14 28h66m-91 25h44" opacity=".84"/>
+              <path fill="#143949" d="M0 556l108-29 61 23 100 13 78 37H0zm900-41-103-13-43 43-119 55h265z"/>
+              <path fill="#276779" d="M0 556l108-29-18 39zm797-54 103 13v50l-95-29-51 9z"/>
+                </g>
+                <g id="hiker-land">
+                  <rect width="900" height="600" fill="url(#sky)"/>
+                  <circle cx="193" cy="151" r="64" fill="#ffebaa"/>
+                  <path d="M0 285 150 181 213 224 320 166 465 254 640 116 703 136 800 45 900 155V400H0Z" fill="#608e9b"/>
+                  <path d="M545 191 640 116 703 136 800 45 900 155 835 126 805 135 800 99 740 169 698 156 662 181 635 146Z" fill="#fef4dc"/>
+                  <path d="M0 140 91 224 238 282 450 320 610 260 900 220V600H0Z" fill="#217075"/>
+                  <path d="M0 235 220 307 500 345 900 252V600H0Z" fill="#6ab586"/>
+                  <path d="M0 470Q485 312 900 393V600H0Z" fill="#247669"/>
+                  <path d="M0 520Q280 411 900 500V600H0Z" fill="#123e49"/>
+                  <g fill="#123e49">
+                    <use href="#pine" transform="translate(115 495) scale(5.6)"/><use href="#pine" transform="translate(24 484) scale(7.6)"/>
+                    <use href="#pine" transform="translate(192 481) scale(3)"/><use href="#pine" transform="translate(767 518) scale(4.5)"/>
+                    <use href="#pine" transform="translate(878 516) scale(6)"/>
+                  </g>
+                  <path d="M85 584l-13-24 21 15L103 548l4 20 28-7-14 20Zm605-43-14-20 32 12 15-23 5 17 28-3-15 19Z" fill="#34a889"/>
+                </g>
+                <linearGradient id="paper-land" x2="0" y2="1"><stop stop-color="#f6be7e"/><stop offset=".68" stop-color="#fbebbe"/><stop offset="1" stop-color="#ffcfa6"/></linearGradient>
+                <g id="tree-land">
+                  <rect width="900" height="600" fill="url(#paper-land)"/>
+                  <circle cx="700" cy="155" r="100" fill="#ff9c60"/>
+                  <path fill="#fff6d6" d="M0 81h110Q142 29 174 82q26-15 42 8H0ZM585 174h155q18-47 63-28 38-49 97-6v48H585Z"/>
+                  <path fill="#da865b" d="M0 114q165 160 374 134 350-61 526 40v312H0Z"/>
+                  <path fill="#99475a" d="M0 248q263-7 457 68T900 209v391H0Z"/>
+                  <path fill="#48435c" d="M0 249q260 115 475 96T900 314v286H0Z"/>
+                  <path fill="#23364b" d="M0 370q182 75 396 40T900 455v145H0z"/>
+                  <g fill="#1a2c40">
+                  <use href="#pine" transform="translate(35 457) scale(5)"/><use href="#pine" transform="translate(133 435) scale(3.3)"/><use href="#pine" transform="translate(720 444) scale(2.8)"/><use href="#pine" transform="translate(850 463) scale(4.7)"/>
+                  <path d="M0 433q205-65 378 10T900 404v196H0Z"/>
+                  </g>
+                  <path d="M127 116q18 2 26 14 11-17 32-18m24 32q15 0 21 8 8-14 22-14" stroke="#613947" fill="none" stroke-width="5" stroke-linecap="round"/>
+                </g>
+                <!-- Alpine ice -->
+                <linearGradient id="cone-day" x2="0" y2="1">
+                  <stop stop-color="#418fc1"/><stop offset=".76" stop-color="#8cd9ed"/><stop offset="1" stop-color="#fef8d9"/>
+                </linearGradient>
+                <linearGradient id="cone-lake" x2="0" y2="1">
+                  <stop stop-color="#82ecd4"/><stop offset=".5" stop-color="#31b6b5"/><stop offset="1" stop-color="#087e95"/>
+                </linearGradient>
+                <pattern id="cone-waffle" width="17" height="15" patternUnits="userSpaceOnUse">
+                  <path d="M0 0l17 15M0 15 17 0" stroke="#bd5524" stroke-width="2.8"/>
+                  <path d="M0 1l17 15M0 16 17 1" stroke="#ffd070" stroke-width="1.4"/>
+                </pattern>
+                <g id="cone-spruce">
+                  <path fill="#12384c" d="M-3 0v-18h-28l18-30h-9l14-30h-7L0-125l15 47H8l14 30h-9l18 30H3V0Z"/>
+                  <path fill="#1b6b6d" d="M0-125v107h-31l18-30h-9l14-30h-7z"/>
+                  <path fill="#62b691" d="M-15-78 0-125l-7 39zM-8-78l-14 30 10-9 8-20zm-5 30-18 30 11-6 12-24z"/>
+                </g>
+                <g id="cone-land">
+                  <path fill="url(#cone-day)" d="M0 0h900v304H0z"/>
+                  <circle fill="#fff2b7" cx="724" cy="102" r="59"/>
+                  <path fill="#f8fff2" d="M20 98h35q5-24 36-25 33-67 84-9 40-5 48 24h34q24 0 29 10zm600 47h65q4-12 20-12 25-40 63-17 36-5 46 16h40l15 13zM199 53h61l18-8h73l-37 8z"/>
+                  <path fill="#7eb2c4" d="M0 132l56 59 62-78 48 71 38-39 74 73 55-18 135 91 111-65 29 13 92-60 29 6 64-74 30 44 22-17 55 55v108H0z"/>
+                  <path fill="#e1faff" d="m57 191 61-78 48 71-34-27-5 14-12-22-29 38 3-16zm114-12 33-34 48 47-45-28-1 9-8-6zm558 6 64-74 30 44 22-17 35 35-36-17-23 15-32-34-13 31-6-14z"/>
+                  <path fill="#39879f" d="M0 138l97 63 55-13 131 44 85 43 139 20 89-36 62-9 158-74 41 9 43-53v168H0z"/>
+                  <path fill="#216973" d="M0 183l158 55 66 4 71 42 93 16H0Zm900-3-65 52-110 13-103 45-87 10h365Z"/>
+                  <path fill="url(#cone-lake)" d="M0 300h900v300H0z"/>
+                  <path opacity=".28" fill="#dffff7" d="M30 300h342l-73 8-17 20-95 22-26-4-39 35zM900 300H566l65 13 84 31 65 6 52 33z"/>
+                  <g fill="none" stroke-linecap="round">
+                    <path stroke="#f1ffdb" stroke-width="4" d="M0 305h156m37 3h66m-61 14h89m-29 27h70m267-26h65m44 9h61m23-23h112M115 407h129m-119 42h66m26 0h27m344-77h88m-23 116h54m-438 31h95m112 52h55m28-144h106"/>
+                    <path stroke="#127b92" stroke-width="6" d="M0 353h67m30 12h120m12 9h60m458-4h153M0 482h155m359 62h63m69-15h105m-96-121h99"/>
+                    <path stroke="#ffe484" stroke-width="5" d="M687 305h63m-30 12h20m-45 32h54m-43 9h25m-18 36h71m-100 48h57m-35 15h89m-194 49h61"/>
+                  </g>
+                  <path fill="#115769" d="M0 245l161 36 81 19H0zm900 8-150 19-58 28h208z"/>
+                  <use href="#cone-spruce" transform="translate(75 289) scale(.79)"/><use href="#cone-spruce" transform="translate(108 296) scale(.65)"/><use href="#cone-spruce" transform="translate(140 298) scale(.46)"/>
+                  <use href="#cone-spruce" transform="translate(820 295) scale(.85)"/><use href="#cone-spruce" transform="translate(791 295) scale(.5)"/>
+                  <path fill="#133b4b" d="M0 450l178 46 81 63 49 41H0zm900-46-135 67-92 24-81 105h308z"/>
+                  <path fill="#69af78" d="M0 442l174 43 87 70-131-39L0 530zm900 10-82 31 18 20-102 8-142 89h308z"/>
+                  <use href="#cone-spruce" transform="translate(21 521) scale(2.9)"/><use href="#cone-spruce" transform="translate(123 555) scale(1.7)"/><use href="#cone-spruce" transform="translate(200 585) scale(.93)"/>
+                  <use href="#cone-spruce" transform="translate(883 479) scale(2.7)"/><use href="#cone-spruce" transform="translate(779 531) scale(1.92)"/><use href="#cone-spruce" transform="translate(724 540) scale(1.11)"/>
+                  <path fill="#112f40" d="M0 501l119 35 170 64H0zm900-12-205 67-63 44h268z"/>
+                  <path fill="none" stroke="#115174" stroke-width="3" stroke-linecap="round" d="M229 115q11-3 15 6 4-12 18-10m10 26q8-2 13 6 7-11 15-9m270-61q9-5 21 6 2-13 16-13"/>
+                </g>
+                <g id="cone-subject">
+                  <path fill="#174263" d="M-75 0l5-22 17-20 5-20 13-11 10-19 15-5 11-3 16 8 9 13 13 7 10 24 13 16 7 17 6 15z"/>
+                  <path fill="#548ca9" d="m-75 0 5-22 17-20 5-20 13-11 10-19 15-5 11-3-7 36-22 37L-52 0Z"/>
+                  <path fill="#bedfee" d="m-66-21 12-21 6-20 13-11 10-19 15-5 11-3 16 8 9 13 13 7 10 24 13 16 7 17-18-12-13-19-1 24-10-24-14-16 6 24-10-9L2-32l-7-12-19 28 6-21-26 23 6-20-17 19Z"/>
+                  <path fill="#fffdf0" d="m-65-29 12-13 5-20 13-11 10-19 15-5 11-3 16 8 9 13 13 7 8 21-18-13-2 7-16-19 2 11L1-78l-15 25-5-7-22 23 6-20z"/>
+                  <path fill="#72b6d1" d="m-53-40 11-20 11-7 7-18 1 14-3 7-11 10zm54-60 6 17 2 5-8-5-7 10zm-23 81 13-28 1 12-7 10zm37-55 12 22 6 5-1-9-9-10z"/>
+                  <path fill="#fffdf0" d="m-69-10 20-24-3 13 10-6-11 11-8 2zm32 0 9-12-2 9 8-3-4 6-14 7zm51-24 8 7 4 12-8-4zM43-24l7 5 6 12-9-5z"/>
+                </g>
+                <g id="cone-prop">
+                  <path fill="#e88a36" d="M-48 4h96L2 116q-2 3-4 0Z"/>
+                  <path fill="#ffb952" d="M-45 4h59L-1 115Z"/>
+                  <path fill="url(#cone-waffle)" d="M-48 4h96L2 116q-2 3-4 0Z"/>
+                  <path fill="#ae421f" opacity=".48" d="M22 8h24L2 116l-3 1Z"/>
+                  <rect x="-50" y="0" width="100" height="9" rx="2.5" fill="#ae5128"/>
+                  <rect x="-50" y="0" width="100" height="6.5" rx="2.5" fill="#ffc067"/>
+                  <path stroke="#ffe5a5" stroke-width="2" d="M-46 2h53m5 0h10"/>
+                </g>
+                <!-- Harbour at twilight -->
+                <linearGradient id="bottle-night" x2="0" y2="1">
+                  <stop stop-color="#1a2851"/><stop offset=".44" stop-color="#635996"/><stop offset=".75" stop-color="#e77e85"/><stop offset="1" stop-color="#ffc388"/>
+                </linearGradient>
+                <linearGradient id="bottle-port" x2="0" y2="1">
+                  <stop stop-color="#745585"/><stop offset=".6" stop-color="#2d456b"/><stop offset="1" stop-color="#112f49"/>
+                </linearGradient>
+                <pattern id="bottle-stars" width="171" height="115" patternUnits="userSpaceOnUse">
+                  <path fill="#ffeeb8" d="M24 22h3v3h-3zM53 75h2v2h-2zM109 43h2v2h-2zM141 91h3v3h-3zM166 63h2v2h-2z"/>
+                </pattern>
+                <pattern id="bottle-windows" width="7" height="10" patternUnits="userSpaceOnUse">
+                  <path fill="#ffc278" d="M1 0h1.5v3H1zm3.5 5H6v3H4.5z"/>
+                  <path fill="#79d5df" d="M4.5 0H6v3H4.5z"/>
+                </pattern>
+                <g id="bottle-land">
+                  <path fill="url(#bottle-night)" d="M0 0h900v300H0z"/>
+                  <path fill="url(#bottle-stars)" d="M0 0h900v175H0z"/>
+                  <path fill="#fff3b4" d="M158 52a44 44 0 1 0 55 57 50 50 0 0 1-55-57zM236 72l4 9 9 3-9 3-4 10-2-10-10-3 10-3zM742 110l3 9 9 2-9 3-3 9-3-9-8-3 8-2z"/>
+                  <path fill="#ffb7a1" opacity=".7" d="M0 174h85l29 15h139l54 15H0zm900-10H736l-73 27H526l-46 13h420zM636 235h70l22-7h111l-23 14H622z"/>
+                  <path fill="#8c6589" d="M0 223l62 12 64-19 160 54 95-7 107 25 105-12 68-21 52 6 114-35 73 19v60H0Z"/>
+                  <path fill="#4f4775" d="M0 190l94 44 113 15 145 51H0zm900 25-99 53-44-13-220 45h363Z"/>
+                  <path fill="url(#bottle-port)" d="M0 300h900v300H0z"/>
+                  <path fill="#202e50" d="M0 244l24-20 24 20v46h13v-29l22-18 22 18v25h7v-54l18-21 18 21v52h14v-12l14-11 14 11v9h39v13h70v7H0zm900-8-30 4v-22l-16-17-16 17v49h-16v-10l-15-17-15 17v11h-18v-6l-18-10-18 10v14h-13v-14l-11-7-11 7v27h-12v-12l-17-12-17 12v20h-72v4h315z"/>
+                  <path fill="#ffdb84" d="M11 248h8v12h-8zm17 0h8v12h-8zm42 17h8v11h-8zm49-29h6v9h-6zm13 0h6v9h-6zm0 23h6v9h-6zm34 16h7v9h-7zm507 4h6v9h-6zm77-13h5v7h-5zm9 0h5v7h-5zm43-6h7v9h-7zm43-35h6v8h-6zm9 0h6v8h-6zm0 12h6v8h-6zm-9 29h6v8h-6zm35-7h8v10h-8z"/>
+                  <g stroke-linecap="round" fill="none">
+                    <path stroke="#ee999e" stroke-width="6" d="M57 317h278m233 0h104m32 10h174M0 364h122m17-14h77m66 0h45m245 41h154m46-34h120M141 449h256m217-11h60M28 518h167m580-28h102"/>
+                    <path stroke="#ffcb78" stroke-width="4" d="M0 311h126m-84 21h154m-26 32h44M115 387h67m25 9h44m-96 44h26m-62 35h84m426-161h131m47 4h93m-85 15h42m-125 14h81m-7 60h36m-167 30h88"/>
+                  </g>
+                  <g fill="#161f40">
+                    <path d="M613 389h102l-24 20h-61zm51-104 4 104h-8zM88 476h89l-17 16h-53zM122 401h4v75h-4z"/>
+                    <path d="M0 539l130 28h47l75 33H0zm900-67-120 38-84 79-151 11h355Z"/>
+                  </g>
+                  <path fill="#ffe4b2" d="M655 303v78h-36zm15 8 40 70h-40zM116 420v48H93zm14-9v57h37z"/>
+                  <path fill="#ec875f" d="m670 311 17 70h23zm-14 49v21h-37z"/>
+                </g>
+                <g id="bottle-subject">
+                  <path fill="#232954" d="M-32 0v-33h4v-9h8v9h6v-28h8v9H8v-19h9v33h6v-8h7v24h2V0Z"/>
+                  <path fill="#434279" d="M-29-33h5V0h-5zm14-28h6V0h-6zm22-9h7V0H7zm14 24h7v46h-7z"/>
+                  <path fill="url(#bottle-windows)" d="M-29-31h12V0h-12zm13-24h7V0h-7zm23-10h9V0H7zm15 23h6v42h-6z"/>
+                  <path fill="#182346" d="M-8 0v-72h-2L-5-82l4-7 .5-11h1L1-89l4 7 5 10H8V0Z"/>
+                  <path fill="#a3505f" d="M-9-72l8-16-2 16z"/>
+                  <path fill="#ffaf70" d="M-10-73h20v2h-20zm1 19H9v2H-9zm3 4h2v19h-2zm5 0h2v19h-2zm5 0h2v19H4z"/>
+                  <circle fill="#ffdf8d" cy="-62.5" r="6.6"/>
+                  <path fill="none" stroke="#172549" stroke-width="1.2" stroke-linecap="round" d="M0-67v4.5l3 2"/>
+                  <path fill="#112039" d="M-32 0v-16l6-6 5 6h2v-5l7-9 7 9h8v-6l6-6 6 6v4h7v-7l7 7h3V0z"/>
+                  <path fill="url(#bottle-windows)" d="M-29-14h13V0h-13zm14-4h12V0h-12zm20-6h8V0H5zm17 3h6V0h-6z"/>
+                </g>
+                <g id="bottle-prop">
+                  <path fill="#102339" d="M-46 0h92v39q0 9 8 17 18 16 18 41v192q0 15-12 15H-60q-12 0-12-15V97q0-25 18-41 8-8 8-17z"/>
+                  <path fill="#135563" d="M-39 0h48v54l18 32v218h-80q-10 0-10-12V97q0-20 14-37l10-16z"/>
+                  <path fill="#218494" d="M-28 38h15l-9 27-7 31v190h-18V94q1-19 12-32z"/>
+                  <path fill="#eb8c51" d="M-47 33h94v7h-94z"/>
+                  <path fill="#e6b586" d="M-50 0h100v10h-100zm3 15h94v5h-94zm0 9h94v4h-94z"/>
+                  <path fill="#ffefd1" d="M-42 0H7v10h-49zm7 15h40v5h-40zm0 9h40v4h-40z"/>
+                  <path fill="#ffa35e" d="M-72 116h144v75H-72z"/>
+                  <path fill="#fcdc92" d="M-60 116h86v75h-86z"/>
+                  <circle r="27" cy="154" fill="#163d52"/>
+                  <path fill="#fcdc92" d="M0 131l4 19 16 4-16 4-4 19-4-19-16-4 16-4z"/>
+                </g>
+                <!-- Balloon at daybreak -->
+                <linearGradient id="spoon-dawn" x2="0" y2="1">
+                  <stop stop-color="#8079b1"/><stop offset=".52" stop-color="#ff9b83"/><stop offset="1" stop-color="#ffdd8a"/>
+                </linearGradient>
+                <linearGradient id="spoon-lavender" x2="0" y2="1">
+                  <stop stop-color="#945477"/><stop offset="1" stop-color="#382d5b"/>
+                </linearGradient>
+                <linearGradient id="spoon-metal" x2="0" y2="1">
+                  <stop stop-color="#fff9df"/><stop offset=".32" stop-color="#d6f3ec"/><stop offset=".42" stop-color="#94b9cf"/><stop offset="1" stop-color="#385278"/>
+                </linearGradient>
+                <g id="spoon-cypress">
+                  <path fill="#163956" d="M-2 0v-11C-25-10-8-116 0-122 9-116 24-10 2-11V0Z"/>
+                  <path fill="#3d716c" d="M-1-120Q-17-38-4-22z"/>
+                </g>
+                <g id="spoon-land">
+                  <path fill="url(#spoon-dawn)" d="M0 0h900v300H0z"/>
+                  <circle cx="215" cy="229" r="112" fill="#ffdc81" opacity=".4"/>
+                  <circle cx="215" cy="229" r="89" fill="#fff5bf"/>
+                  <path fill="#ffccaa" d="M0 101h105q34-38 78 0h51q17 0 25 10H0zm900 28H650l32-12h42q24-37 75-6 66-9 73 6h28zM56 211h265l-37 7H38zm535-34h49l30-10h54l72 17H567z"/>
+                  <path fill="#be7290" d="M0 207l84 19 61 27 132-29 104 29 169 19 72-26 72-18 30 9 89-34 87-28v125H0Z"/>
+                  <path fill="#856089" d="M0 223l110 35 103 7 129-8 87 14 65 15 153-25 81 1 100-37 72 1v76H0Z"/>
+                  <path fill="#584d77" d="M0 291q186-61 420 4 93-20 178-14 165 12 302-34v116H0Z"/>
+                  <path fill="#e9a762" d="M0 324q276-41 455-24 264 26 445-18v91H0Z"/>
+                  <path fill="#70815d" d="M0 340q201-58 474-18 258 29 426-19v111H0Z"/>
+                  <path fill="#e0b273" d="M621 308v-42h74v42zm61 0v-51h44v51zm-6-50v-39h20v39z"/>
+                  <path fill="#983e45" d="m611 267 17-14h39l12-10 12-11 19 8 24 21-42-4-13 10zm60-46 15-24 14 24z"/>
+                  <path fill="#a25150" d="M689 267h37v41h-37zm-4-45h11v29h-11z"/>
+                  <path fill="#343454" d="M631 308v-19h8v19zm15-27v-8h7v8zm13 0v-8h7v8zm15 27v-14q4-10 9 0v14zm26-28v-11h9v11zm-19-44v-7q5-7 9 0v7z"/>
+                  <use href="#spoon-cypress" transform="translate(607 311) scale(.64)"/><use href="#spoon-cypress" transform="translate(592 312) scale(.45)"/>
+                  <use href="#spoon-cypress" transform="translate(740 321) scale(.8)"/><use href="#spoon-cypress" transform="translate(759 322) scale(.59)"/>
+                  <use href="#spoon-cypress" transform="translate(55 341) scale(1.24)"/><use href="#spoon-cypress" transform="translate(96 347) scale(.97)"/>
+                  <path fill="url(#spoon-lavender)" d="M0 364q204-61 474-26 268 20 426-15v277H0Z"/>
+                  <path fill="#be7aab" d="m0 401 368-68L0 379zm0 114 393-181L0 464zm43 85 368-266L177 600zm251 0 134-266-21 266zm184 0-28-266 152 266zm224 0L465 336l353 264zm198-19L487 337l413 182zm0-133L531 340l369 71zm0-83L646 344l254 3z"/>
+                  <path fill="#785590" d="M0 528 384 343 0 578zm217 72 185-241-122 241zm203 0 10-205 22 205zm208 0L461 360l211 240zm244 0L513 363l387 237zm28-109L588 378l312 88Z"/>
+                  <path fill="#3d3e62" d="M0 539q65-34 113 10 63-33 113 17 68-7 93 34H0zm900-74q-61 18-68 63-72-17-111 47-42-8-63 25h242Z"/>
+                </g>
+                <g id="spoon-subject">
+                  <path fill="#d74150" d="M0-100c-24 0-38 14-38 35 0 16 12 31 29 49H9c17-18 29-33 29-49 0-21-14-35-38-35Z"/>
+                  <path fill="#ffb242" d="M0-100q-31 4-30 37 1 22 23 47H7q22-25 23-47 1-33-30-37Z"/>
+                  <path fill="#eb4939" d="M0-100q-20 6-20 37 1 24 15 47H5q14-23 15-47 0-31-20-37Z"/>
+                  <path fill="#fff3bb" d="M0-100q-11 6-10 38 1 26 8 46h4q7-20 8-46 1-32-10-38Z"/>
+                  <path fill="#1b7281" d="M-38-66l7 8 10-9 11 11 10-9 10 9 11-11 10 9 7-8q0 9-4 17l-4 4-9-9-11 11L0-52l-10 9-11-11-9 9-4-4q-4-8-4-17Z"/>
+                  <path fill="#641947" opacity=".29" d="M11-99Q38-83 16-48 7-35-12-20l3 4H9C26-34 38-49 38-65q0-27-27-34Z"/>
+                  <path fill="none" stroke="#431d35" stroke-width="1.3" d="m-8-16 3 10m13-10L5-6m-5-9v9"/>
+                  <path fill="#24354b" d="M-12-20h24l-3 5H-9zm5 13H7L6 0H-6Z"/>
+                  <path fill="#ffaf51" d="M-6-6H6v2H-6z"/>
+                </g>
+                <g id="spoon-prop">
+                  <path fill="url(#spoon-metal)" d="M-510 6q340 4 398 0 26-5 42-4 14 5 20-2H50Q43 24 8 25q-35 3-55-15l-16-1q-24 9-52 6-83-4-395 3Z"/>
+                  <path fill="#354964" d="M-510 14q342-6 400-2 21 3 46-5l17 2Q-21 20 13 18q22-1 34-12-12 20-45 20-31 0-49-15l-16-1q-24 9-52 6-83-4-395 3z"/>
+                  <path fill="#fffde7" d="M-50 0H50L48 3H-48zM-40 6Q-28 12-7 12l-9 2q-16-1-24-8Z"/>
+                  <path fill="#305267" d="M-97 8l13-5 16 3-14 7Z"/>
+                  <path fill="#ffd388" d="M-92 8l9-3 9 1-8 4Z"/>
+                </g>
+
+                <g id="custom-subject">
+                  <path fill="#16354b" d="M-12 0v-100h24V0z"/>
+                  <path fill="#387687" d="M-12 0v-100H2V0z"/>
+                </g>
+                <g id="custom-prop">
+                  <path fill="#fc7342" d="M-50 0h100v32h-100z"/>
+                  <path fill="#ffb95d" d="M-50 0h70v32h-70z"/>
+                </g>
+              </defs>
+              <use id="land" href="#coast-land"/>
+              <rect id="safe-frame" x="45" y="30" width="810" height="540" fill="none" stroke="#fff9d3" stroke-width="5" stroke-dasharray="12 7" visibility="hidden"/>
+              <g id="subjects"><use id="scene-subject"/><use id="scene-prop"/></g>
+              <g id="marks" visibility="hidden" fill="none" stroke="#142b3c" stroke-width="3">
+                <path id="span" stroke="#ffed8c" stroke-width="6"/>
+                <path id="rise" stroke="#fff" stroke-width="6"/>
+                <path id="outline" stroke-dasharray="8 7"/>
+              </g>
+              <path d="M61 32H32v29m807-29h29v29M32 539v29h29m778 0h29v-29" fill="none" stroke="#fff" stroke-width="5"/>
+            </svg>
+            <svg id="diagram" aria-label="Side view" role="img" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg" hidden>
+              <defs>
+                <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                  <path d="M32 0H0V32" stroke="#8cc2be" fill="none" opacity=".22"/>
+                </pattern>
+              </defs>
+              <path fill="#10384a" d="M0 0h900v600H0z"/>
+              <path fill="url(#grid)" d="M0 0h900v600H0z"/>
+              <g font-family="system-ui,sans-serif" font-weight="650" font-size="28" fill="#fff9d8">
+                <text x="40" y="56">Side view · spacing compressed</text>
+                <g stroke-width="3" fill="none">
+                  <path id="ground" stroke="#87b1bc" stroke-dasharray="2 8"/>
+                  <path id="centre" stroke="#fff9d8" stroke-dasharray="8 8"/>
+                  <path id="ray-top" stroke="#84eed9" stroke-dasharray="14 7"/>
+                  <path id="ray-base" stroke="#ffc659" stroke-width="5"/>
+                </g>
+                <g id="tripod">
+                  <rect x="-60" y="-24" width="57" height="48" rx="7" fill="#fff9d8"/>
+                  <circle cx="-31" r="14" fill="#163648"/><path d="M-3-10 13-18V18L-3 10Z"/>
+                  <circle cx="13" r="7" fill="#ffc659"/>
+                </g>
+                <path id="plan-far" stroke="#84eed9" stroke-width="12"/>
+                <g id="plan-near">
+                  <path d="M-43 0H43v17h-86z" fill="#ff804e"/>
+                  <circle r="9" fill="#ffc659"/>
+                </g>
+                <text x="88" y="483" text-anchor="middle">Lens</text>
+                <text x="370" y="483" text-anchor="middle" fill="#ffac72">Prop</text>
+                <text x="765" y="483" text-anchor="middle" fill="#84eed9">Subject</text>
+                <text id="side-near" x="370" y="523" text-anchor="middle"></text>
+                <text id="side-far" x="765" y="523" text-anchor="middle"></text>
+                <text x="450" y="574" text-anchor="middle" font-size="24" fill="#ffdc88">Gold line · align the prop edge with the subject’s base</text>
+              </g>
+            </svg>
+            <div id="invalid" hidden>Check the measurements to see your composition.</div>
+          </div>
+          <div id="taskcontrol" hidden>
+            <div class="row"><label for="attempt" id="attempt-key"></label><output id="attempt-value" for="attempt"></output></div>
+            <input type="range" id="attempt" aria-describedby="aim">
+            <div class="row"><span id="low"></span><span id="high"></span></div>
+            <p id="signal" role="status"></p>
+          </div>
+          <label class="range"><span>Prop closer</span><input type="range" id="move" min="0" max="1000" step="1" aria-label="Move the prop closer or farther"><span>Farther</span><strong id="near-live"></strong></label>
+          <div class="reading" role="status" aria-atomic="true">
+            <div><strong id="ratio"></strong><span>Height ÷ width in photo</span></div>
+            <div><strong id="edge"></strong><span>Prop edge above ground</span></div>
+            <div><strong id="angle"></strong><span>Angle to edge</span></div>
+          </div>
+          <p id="framing"></p>
+        </div>
+        <section id="puzzle" hidden aria-labelledby="puzzle-title">
+          <div class="puzzle-lead">
+            <p class="eyebrow" id="round"></p>
+            <h2 id="puzzle-title"></h2>
+            <p id="aim"></p>
+          </div>
+          <div class="puzzle-solution">
+            <div class="puzzle-buttons">
+              <button id="puzzle-hint" aria-expanded="false" aria-controls="clue">Hint</button>
+              <button id="reveal">Show answer</button>
+              <button id="next">Next challenge →</button>
+            </div>
+            <p id="clue" hidden></p>
+            <div id="solution" hidden><b id="summary"></b><p id="lesson"></p></div>
+            <div class="status-row"><span id="progress"></span><button id="take">Use in planner</button></div>
+            <p class="fine">Try the slider below the illustration. Use arrow keys to fine-tune. Your progress lasts for this tab.</p>
+          </div>
+        </section>
+        <div class="settings">
+          <div class="row"><h2 id="shot-title">Scene</h2><button id="units" aria-label="Change measurement units">Use ft/in</button></div>
+          <p class="tip" id="instruction"></p>
+          <form id="measures" novalidate>
+            <fieldset>
+              <legend><b>1</b> Near prop</legend>
+              <div class="pair">
+                <label><span id="prop-name">Width</span> <span data-unit="width"></span><input type="number" step="any" id="width" required inputmode="decimal"></label>
+                <label>Prop distance <span data-unit="near"></span><input type="number" step="any" id="near" required inputmode="decimal"></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend><b>2</b> Far subject</legend>
+              <div class="pair">
+                <label><span id="subject-name">Height</span> <span data-unit="height"></span><input type="number" id="height" step="any" required inputmode="decimal"></label>
+                <label>Far distance <span data-unit="far"></span><input type="number" id="far" step="any" required inputmode="decimal"></label>
+              </div>
+            </fieldset>
+            <div class="solve">
+              <label for="goal">Target ratio (×)</label>
+              <input type="number" id="goal" required min=".1" max="8" step="any" inputmode="decimal">
+              <button id="match-near" type="button">Move prop</button>
+              <button id="match-far" type="button">Move subject</button>
+              <p id="hint">Enter 1 for equal lengths. Choose which distance to change.</p>
+            </div>
+            <p id="error" role="alert" hidden></p>
+            <fieldset class="lens">
+              <legend><b>3</b> Camera &amp; ground</legend>
+              <div class="pair">
+                <label>Lens height <span data-unit="eye"></span><input type="number" id="eye" required step="any" inputmode="decimal"></label>
+                <label>Far base <span data-unit="base"></span><input type="number" id="base" step="any" required aria-describedby="base-tip"></label>
+              </div>
+              <p id="base-tip">Enter 0 for level ground or use a minus sign for a lower base.</p>
+              <label for="zoom" class="row">Focal length · 35 mm equivalent <strong id="focal"></strong></label>
+              <div class="lens-scale">
+                <input type="range" id="zoom" min="12" max="150" step="1">
+                <button id="fit" type="button">Fit frame</button>
+              </div>
+            </fieldset>
+          </form>
+          <a class="back" href="#preview">See preview ↑</a>
+        </div>
+      </div>
+      <div class="card" id="card">
+        <div class="row">
+          <h2>Shot card <span id="shot-label"></span></h2>
+          <p>Got the shot? <a href="../#drop">Open it in Photo Lab</a> to crop and check the camera settings. Choose your photo there. It stays in your browser.</p>
+          <div class="actions"><button id="copy">Copy setup link</button><button id="save">Save PNG</button><button id="print">Print / PDF</button></div>
+        </div>
+        <p id="share-status" role="status"></p>
+        <label id="manual" hidden>Copy the setup link<input type="text" readonly id="manual-url"></label>
+        <div id="instructions">
+          <ol id="steps"></ol>
+          <dl id="details"></dl>
+        </div>
+        <p class="note">Use a clear, permitted spot. Keep everyone away from traffic and edges. Check both subjects for sharpness on your screen before packing up.</p>
+      </div>
+    </section>
+    <section id="method">
+      <h2>How the shot works</h2>
+      <div class="notes">
+        <article>
+          <h3>Size follows distance</h3>
+          <p>An 18 cm palm at 0.75 m and an 18 m tower at 75 m both give 0.24 when you divide size by distance. On the photo, the tower stands as tall as the hand is long. Move the hand twice as far from the lens and it looks half as wide.</p>
+          <p>Keep the phone or camera level. Measure horizontally from the lens to each subject. Face the prop’s edge towards the camera and centre the far subject above it.</p>
+        </article>
+        <article>
+          <h3>Line up the edges</h3>
+          <p>Measure all heights from the ground under the camera. Subtract lens height from the far base height. Multiply the difference by near distance divided by far distance, then add lens height. That gives the prop edge height. A negative angle points below horizontal.</p>
+          <p>Angle to each point = arctan of its height above the lens divided by its horizontal distance.</p>
+        </article>
+        <article>
+          <h3>Check the frame</h3>
+          <p>Zoom changes both subjects together. The model projects size × focal length ÷ distance onto a 36 × 24 mm landscape frame. Field of view = 2 × arctan(frame dimension ÷ twice the focal length).</p>
+          <p>Fit frame leaves at least 5% margin around the measured span and height. The artwork, scenery and other edges are illustrative. Phone crops, lens distortion and close focus can affect the result.</p>
+        </article>
+      </div>
+      <p class="links">Further reading
+        <a href="https://www.adobe.com/creativecloud/photography/discover/forced-perspective.html">Adobe’s composition tips</a>
+        <a href="https://16385.courses.cs.cmu.edu/fall2021content/lectures/10_cameras2/10_cameras2_slides.pdf#page=13">Carnegie Mellon’s camera geometry (PDF)</a>
+        <a href="https://www.edmundoptics.com/knowledge-center/application-notes/imaging/understanding-focal-length-and-field-of-view/">Edmund Optics on field of view</a>
+      </p>
+      <p>All scenes use invented measurements. Your entries stay in this tab. Sharing a setup link includes the scene, units and numbers in the link. The optional Check photo view reads a local photo without uploading it. It centre-crops to 3:2 and excludes the image from saved diagrams. Keep the horizon level and match the focal length for a closer comparison.</p>
+    </section>
+    <!-- common-use-links -->
+  </main>
+  <footer>
+    <span>By Jeffrey Dyer</span>
+    <a href="https://coolcode.ca/cameracabinet/">Camera Cabinet</a>
+    <a href="https://coolcode.ca/sciencearcade/">Science Arcade</a>
+    <a href="https://coolcode.ca/">CoolCode.ca</a> · <a href="{{SOURCE_URL}}">Source &amp; instructions</a> {{ISSUE_LINK}}
+  </footer>
+</body>
+</html>

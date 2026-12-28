@@ -1,0 +1,28 @@
+{
+  "id": "illusionlab",
+  "title": "Illusion Lab",
+  "description": "Plan a forced perspective photo. Balance a lighthouse on your palm or fit a hiker in a mug. Adjust distances, check the angles and print a shot card.",
+  "category": "field-kit",
+  "tags": [
+    "forced perspective",
+    "photography",
+    "optical illusion",
+    "camera",
+    "field of view",
+    "focal length",
+    "composition",
+    "photo trick",
+    "distance calculator",
+    "scale",
+    "shot planner"
+  ],
+  "icon": "camera",
+  "url": "/illusionlab/",
+  "source": "https://github.com/jsdyer/illusionlab",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "local",
+    "detail": "A level camera model uses your subject sizes, distances and focal length. The sample scenes are illustrative."
+  }
+}
