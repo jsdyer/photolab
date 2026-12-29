@@ -467,6 +467,10 @@ async function openFiles(files) {
 $('choose').addEventListener('click', () => $('file').click());
 $('file').addEventListener('change', event => openFiles(Array.from(event.target.files)));
 $('clear').addEventListener('click', clear);
+// Keep open photos and unsaved adjustments in this tab while trying the shutter.
+$('camera-cabinet').addEventListener('click', event => {
+  event.currentTarget.target = $('clear').hidden ? '_self' : '_blank';
+});
 $('inventory-download').addEventListener('click', () => {
   download(new Blob([inventoryCsv(entries)], {type:'text/csv;charset=utf-8'}), 'photo-inventory.csv');
 });

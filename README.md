@@ -8,6 +8,7 @@ Tap the original photo to sample a colour. Open the Art Timeline link to find th
 In Stamp Tray, open the two Langley Prairie cancellations in Postmark Places. The name moved to a different office between May 15 and May 17, 1911. Scan your own stamps with a ruler or print an inventory of the six illustrations.
 Try the 5 × 7 frame and choose Check print borders. The crop and colours carry into Print Proof. Enter the measured trim from your lab or load a saved lab preset.
 Open Illusion Lab and line up a distant lighthouse with your hand. Double the distance to the lighthouse, then use Move prop to restore the effect. After the shoot, open the photo in the editor.
+In Camera Cabinet, try the Polaroid Sun 660 shutter. See why the film counter can show two when the pack is empty. Look up your camera to check the film, battery and cost per print.
 <!-- /coolcode:guide -->
 
 ## Illusion Lab
@@ -99,3 +100,14 @@ Format references: [PNG specification](https://www.w3.org/TR/png/) · [C2PA tech
 [Open the calibration sheet](https://coolcode.ca/photolab/printproof/) or send a copy from the editor. The embedded view reads a rendered canvas in the same tab. Closing it releases the copy and leaves the current edit open. Private photos, filenames and metadata never enter a link. The existing preset storage key remains unchanged. Generate a numbered test JPEG, measure all four edges and export a padded copy or ZIP.
 
 The [print workflow](merged/printproof/README.md) builds locally with the editor. Run `python3 scripts/build.py` and `python3 tests/print_workflow.py` in addition to the editor checks. The publishing workflow runs both suites.
+
+## Camera Cabinet section
+
+[Open Camera Cabinet](https://coolcode.ca/photolab/cameracabinet/) · [Source, inputs and refresh instructions](merged/cameracabinet/README.md) · [Original revision](https://github.com/jsdyer/cameracabinet/tree/079f35aa6549a8d9d8108b055f028bd5ec6544ea)
+
+Maintain this section in `merged/cameracabinet/`. The host publishes this section alongside its other pages. Existing URLs under `/cameracabinet/` redirect to the same relative paths in the section. Keep its original counter ID, saved settings and data filenames so Photo Lab can report sections separately and together. The archived repository holds earlier commits. This section has no scheduled collector.
+
+```sh
+(cd merged/cameracabinet && node --test tests/*.test.mjs && python3 -m unittest discover -s tests && python3 scripts/build.py && python3 tests/browser_smoke.py)
+python3 scripts/build.py
+```

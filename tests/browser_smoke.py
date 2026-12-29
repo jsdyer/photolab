@@ -44,6 +44,13 @@ with sync_playwright() as playwright:
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(url)
+        page.locator("#camera-cabinet").click()
+        expect(page.locator("body")).to_have_attribute("data-tool-id", "cameracabinet")
+        expect(page.locator("#parent-tool")).to_have_attribute("href", "/photolab/")
+        expect(page.locator("#wheel")).to_have_text("10")
+        page.locator("#shutter").click()
+        expect(page.locator("#wheel")).to_have_text("9")
+        page.goto(url)
         planner = page.locator('a[href="./illusionlab/"]')
         expect(planner).to_be_visible()
         planner.click()
@@ -56,6 +63,11 @@ with sync_playwright() as playwright:
         page.locator("#sample").click()
         expect(page.locator("#filename")).to_have_text(re.compile("Earthrise"))
         assert "640 × 640" in page.locator("#summary").inner_text()
+        with page.context.expect_page() as cabinet:
+            page.locator("#camera-cabinet").click()
+        expect(cabinet.value.locator("#shutter")).to_be_visible()
+        cabinet.value.close()
+        expect(page.locator("#filename")).to_have_text(re.compile("Earthrise"))
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
         # Crops preserve the selected shape after rotation and reset cleanly.

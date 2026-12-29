@@ -1,7 +1,7 @@
 {
   "id": "photolab",
   "title": "Photo Lab",
-  "description": "Plan a forced perspective shot, edit photos locally, check metadata, sample colours, measure stamps or preview print borders.",
+  "description": "Plan a shot, find instant film, edit photos locally, inspect metadata, sample colours, measure stamps or preview prints.",
   "category": "field-kit",
   "tags": [
     "exif",
@@ -36,7 +36,30 @@
     "forced perspective",
     "shot planner",
     "optical illusions",
-    "camera distance"
+    "camera distance",
+    "Camera Cabinet",
+    "photography",
+    "instant camera",
+    "Polaroid",
+    "instax",
+    "Fujifilm",
+    "film",
+    "battery",
+    "batteries",
+    "vintage",
+    "SX-70",
+    "600",
+    "cost per photo",
+    "used cameras",
+    "instant film",
+    "i-Type",
+    "SQUARE",
+    "WIDE",
+    "mini",
+    "counter game",
+    "Sun 660",
+    "photo road trip",
+    "film counter"
   ],
   "icon": "camera",
   "url": "/photolab/",
@@ -44,13 +67,17 @@
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "Files stay in your browser. Photo Lab checks exported metadata. Content Credentials detection does not verify signatures. Print Proof uses measured trim and saves presets on request. Earthrise is from NASA. Illusion Lab uses a geometric model and editable scene dimensions."
+    "mode": "mixed",
+    "detail": "Photos stay local. Checks cover exported metadata. Signatures stay unverified. Print Proof saves measured trim on request. Earthrise is from NASA. Illusion Lab models perspective. Camera Cabinet uses manufacturer guides and your film prices."
   },
   "use_cases": [
     {
       "path": "stamp-tray/",
       "title": "Stamp Tray · Separate a stamp scan and measure perforations"
+    },
+    {
+      "path": "cameracabinet/",
+      "title": "Try a Polaroid Sun 660 film counter"
     }
   ]
 }

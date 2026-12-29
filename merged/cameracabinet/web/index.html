@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en-CA" data-theme="clay">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="{{DESCRIPTION}}">
+  <title>Find instant camera film and batteries by model · CoolCode</title>
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/svg+xml" href="./camera.svg">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./roll.css">
+  <link rel="stylesheet" href="./counter.css">
+  <script type="module" src="./app.mjs?v=coast"></script>
+  {{VISIT_COUNTER}}
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a href="https://coolcode.ca/">← CoolCode.ca</a>
+    <nav aria-label="Camera Cabinet">
+      <a href="#counter=play" id="counter-anchor" hidden>Play</a><a href="#lookup" id="find-camera">Find a model</a><a id="compare-anchor" href="#cost">Costs</a><a href="#buying">Checklist</a><a href="#notes">Sources</a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="mast">
+      <div>
+        <div class="head-row"><h1>{{TITLE}}</h1><small><a id="parent-tool" href="/photolab/">← Photo Lab</a></small></div>
+        <p class="intro">{{DESCRIPTION}}</p>
+        {{COMMITMENTS}}
+      </div>
+      <div class="illustration" aria-hidden="true"></div>
+    </div>
+    <section id="trip" aria-labelledby="trip-title" hidden>
+      <div class="postcard">
+        <div class="eyebrow">Coast to coast <span id="shot-label"></span></div>
+        <div class="scene">
+          <svg id="box-camera" viewBox="0 0 430 248" aria-hidden="true">
+            <defs>
+              <pattern id="baffle" width="5" height="6" patternUnits="userSpaceOnUse">
+                <rect width="5" height="6" fill="#575465"/><path d="M0 0h2v6H0z" fill="#2a2837"/>
+              </pattern>
+              <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4dc5cb"/><stop offset=".6" stop-color="#332856"/><stop offset="1" stop-color="#ab6287"/></linearGradient>
+              <linearGradient id="flasher"><stop stop-color="#fef6da"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#cfb8ad"/></linearGradient>
+            </defs>
+            <ellipse cx="152" cy="228" rx="136" ry="11" fill="#246569" opacity=".5"/>
+            <g stroke="#211d2e" stroke-width="6" stroke-linejoin="round">
+              <rect x="45" y="11" width="204" height="184" rx="13" fill="#464152"/>
+              <rect x="64" y="26" width="124" height="45" rx="7" fill="url(#flasher)"/>
+              <path stroke="#c3aaaa" stroke-width="2" d="M72 37h108M72 42h108M72 47h108M72 52h108M72 57h108M72 62h108"/>
+              <rect x="196" y="26" width="42" height="45" rx="6" fill="#241f30"/>
+              <rect x="24" y="75" width="241" height="102" rx="16" fill="#f4e6c9"/>
+              <rect x="35" y="82" width="52" height="71" rx="6" fill="url(#baffle)"/>
+              <path fill="#e75237" d="M25 101q-20 0-20 19v8q0 19 20 19z"/>
+              <circle cx="61" cy="122" r="19" fill="#ef623b"/>
+              <path d="M50 116q6-11 15-6" fill="none" stroke="#ffb681" stroke-width="4" stroke-linecap="round"/>
+              <rect x="217" y="88" width="34" height="26" rx="5" fill="url(#glass)"/>
+              <rect x="218" y="124" width="33" height="10" rx="5" fill="#7e7669"/>
+              <circle cx="191" cy="99" r="8" fill="#5d4864"/>
+              <circle cx="142" cy="120" r="45" fill="#5f5560"/>
+              <circle cx="142" cy="120" r="34" fill="url(#glass)"/>
+              <circle cx="142" cy="120" r="17" fill="#171c2a"/>
+              <path fill="#393749" d="M23 166h242l15 27-11 33H18L8 193z"/>
+              <path fill="url(#baffle)" d="M8 193h272l-11 33H18Z"/>
+              <rect x="33" y="201" width="220" height="12" rx="4" fill="#121326"/>
+            </g>
+            <path d="M42 205h202" stroke="#ffecd9" stroke-width="4"/>
+            <path fill="#ed6241" d="M182 170h9v20h-9z"/><path fill="#fcb733" d="M191 170h9v20h-9z"/><path fill="#65bdac" d="M200 170h9v20h-9z"/>
+            <path fill="#fffbef" d="M118 113q8-21 29-17l-4 6q-15 0-20 14z"/><circle cx="155" cy="134" r="5" fill="#fbe6dc"/>
+            <text x="40" y="185" font-weight="bold" font-size="14" letter-spacing="3" fill="#fff1d6">INSTANT</text>
+            <text x="217" y="61" text-anchor="middle" id="wheel" font-size="34" font-weight="bold" font-family="monospace" fill="#fff5cd">10</text>
+            <path d="M244 44h23l15-21h11" fill="none" stroke="#211d2e" stroke-width="2.5"/>
+            <circle cx="245" cy="44" r="4" fill="#211d2e"/>
+            <text x="300" y="30" fill="#16182a" font-size="21" font-weight="720">Counter</text>
+          </svg>
+          <div id="souvenir" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><use id="large-print"></use></svg>
+            <span id="stop"></span>
+          </div>
+        </div>
+        <div class="snap-row" id="snap-row" role="group" aria-label="Trip photos"></div>
+        <div id="film-state" role="status" aria-atomic="true"></div>
+      </div>
+      <div class="trip-controls" id="counter-result">
+        <div class="trip-meta"><span class="eyebrow">Vintage Polaroid · Sun 660</span></div>
+        <h2 id="trip-title" tabindex="-1"></h2>
+        <p id="trip-prompt"></p>
+        <div id="shoot" class="trip-row">
+          <button type="button" id="shutter">Take a photo</button>
+          <button type="button" id="fast" class="alt"></button>
+        </div>
+        <div id="guess" hidden class="trip-row">
+          <button id="zero">0 left</button><button id="one">1 left</button><button id="two">2 left</button>
+        </div>
+        <div id="answer-details" hidden>
+          <h3 id="remaining"></h3>
+          <p id="reason"></p>
+          <a id="evidence" target="_blank" rel="noopener noreferrer">Polaroid’s counter guide</a>
+        </div>
+        <div id="packs" class="trip-row" hidden></div>
+        <div id="after" hidden>
+          <div id="trip-price" role="status"></div>
+          <div class="trip-row">
+            <button id="load-pack">Pick a new pack</button>
+            <button class="alt" id="to-price">Edit costs ↓</button>
+          </div>
+        </div>
+        <div class="trip-tools">
+          <button id="replay">Start over</button>
+          <button id="counter-copy">Copy link</button>
+          <a href="#lookup">Find a model ↓</a>
+        </div>
+        <div id="copied" role="status"></div>
+        <input id="copy-field" aria-label="Game link" readonly hidden>
+      </div>
+    </section>
+    <noscript>
+      <p>Enable JavaScript for the model search and comparison. The film guides and checklist below also work without it.</p>
+    </noscript>
+    <p id="boot" role="status">Opening the camera index…</p>
+    <section id="lookup" aria-labelledby="find-heading" hidden>
+      <div class="finder">
+        <div class="head-row"><h2 id="find-heading">Find your camera</h2><span id="count" role="status"></span></div>
+        <div class="filter-row">
+          <label>Search models
+            <input type="search" id="search" placeholder="Mini 12, SX-70" autocomplete="off" spellcheck="false">
+          </label>
+          <label>Filter by film
+            <select id="format"><option value="">All formats</option></select>
+          </label>
+        </div>
+        <label>Select the exact model
+          <select id="model" aria-describedby="choose-note"></select>
+        </label>
+        <div class="advance" id="advance" role="group" aria-label="Browse matching cameras">
+          <button id="earlier" type="button" aria-label="Previous camera">←</button>
+          <span id="position"></span>
+          <button id="later" type="button" aria-label="Next camera">→</button>
+        </div>
+        <p id="choose-note">Check the full name and model suffix on the camera.</p>
+        <div class="examples"><button id="reset">Clear filters</button><button data-pick="sx-70">SX-70</button><button data-pick="mini-12">Mini 12</button><button data-pick="wide-400">WIDE 400</button></div>
+      </div>
+      <div class="answer">
+        <div id="empty" hidden role="status">
+          <h2>No matching camera</h2>
+          <p>Try the model number alone or clear the film filter. Check the full model name before choosing a similar camera.</p>
+          <p>If you found an Image or Spectra camera, Polaroid no longer makes its film. Check the <a href="https://support.polaroid.com/hc/en-us/articles/115012563988-Unsupported-Polaroid-cameras-and-film-formats">unsupported formats list</a> before buying a camera.</p>
+        </div>
+        <div id="result" aria-live="polite" aria-atomic="true">
+          <div class="head-row"><h2 id="name"></h2><a id="model-link" href="#lookup">Model link</a></div>
+          <div class="facts">
+            <div class="spec">
+              <div class="stamp">Film to buy</div>
+              <strong id="film"></strong>
+              <p id="also" hidden></p>
+              <div class="stamp">Power</div>
+              <strong id="power"></strong>
+            </div>
+            <figure>
+              <div class="photo" id="preview" aria-hidden="true"></div>
+              <figcaption><span id="size"></span><br><span id="frames"></span></figcaption>
+            </figure>
+          </div>
+          <p id="tip"></p>
+          <div class="actions">
+            <button id="compatible" type="button"></button>
+            <a href="#cost">Compare costs ↓</a>
+          </div>
+          <div class="evidence" id="proof"></div>
+        </div>
+      </div>
+    </section>
+    <section id="cost" hidden aria-labelledby="cost-title">
+      <div class="heading">
+        <h2 id="cost-title">Cost per keeper</h2>
+        <a href="#lookup">Change first camera ↑</a>
+      </div>
+      <p>Try the example prices or enter your own in Canadian dollars. Use the price of <strong>one cartridge</strong>. For a twin pack, divide the box price by two.</p>
+      <div class="cost-grid">
+        <div class="prices" role="group" aria-label="Selected camera" id="left">
+          <div class="stamp">Your selection</div>
+          <h3 id="first"></h3>
+          <label>Film<select id="stock"></select></label>
+          <div class="price-row">
+            <label>Price ($)<input id="price" type="number" inputmode="decimal" min="0" max="99999.99" step=".01" autocomplete="off"></label>
+            <label>Missed shots<input id="miss" type="number" inputmode="numeric" min="0" step="1" autocomplete="off"></label>
+          </div>
+          <div class="film-strip" id="prints" aria-hidden="true"></div>
+          <p id="math"></p>
+          <div class="total" role="status"><strong id="keeper"></strong><span id="unit"></span></div>
+        </div>
+        <div class="prices alternative" role="group" aria-label="Other camera" id="right">
+          <label>Compare with<select id="second"></select></label>
+          <label>Film<select id="stock2"></select></label>
+          <div class="price-row">
+            <label>Price ($)<input id="price2" type="number" inputmode="decimal" min="0" max="99999.99" step=".01" autocomplete="off"></label>
+            <label>Missed shots<input id="miss2" type="number" inputmode="numeric" min="0" step="1" autocomplete="off"></label>
+          </div>
+          <div class="film-strip" id="prints2" aria-hidden="true"></div>
+          <p id="math2"></p>
+          <div class="total" role="status"><strong id="keeper2"></strong><span id="unit2"></span></div>
+        </div>
+      </div>
+      <div class="comparison">
+        <div>
+          <h3 id="saving" role="status"></h3>
+          <div id="keeper-chart" hidden>
+            <div class="cost-line"><span id="film-a"></span><strong id="amount-a"></strong></div>
+            <div class="track" aria-hidden="true"><div id="bar-a"></div></div>
+            <div class="cost-line"><span id="film-b"></span><strong id="amount-b"></strong></div>
+            <div class="track" aria-hidden="true"><div id="bar-b"></div></div>
+          </div>
+          <p id="compare-power"></p>
+          <div class="evidence" id="proof2"></div>
+        </div>
+        <div class="pair">
+          <div><div class="photo" id="picture1" aria-hidden="true"></div><span id="caption1"></span></div>
+          <div><div class="photo" id="picture2" aria-hidden="true"></div><span id="caption2"></span></div>
+        </div>
+      </div>
+      <p class="small">One cartridge price divided by the number of photos kept. Missed shots are sheets you used but won’t keep. The comparison uses unrounded costs and excludes equipment and batteries. Changing film or selecting a different model resets that side’s example. The arrows keep your entries when the film stays the same. The illustration compares approximate image areas at a common scale, without the borders.</p>
+      <div class="controls">
+        <button id="restore">Reset prices and misses</button><a id="pair-link" href="#cost">Link to these cameras</a><button id="print">Print buying sheet</button>
+      </div>
+      <p class="small">Comparison links include only camera IDs. Keep a printout or PDF to preserve your prices.</p>
+    </section>
+    <section id="buying" aria-labelledby="buy-title">
+      <h2 id="buy-title">Before buying used</h2>
+      <p>Tick off each check with the seller. Reload to clear the list.</p>
+      <div class="checklist">
+        <label><input type="checkbox" autocomplete="off"><span><strong>Confirm the exact model.</strong> Compare the nameplate and the label inside an empty film door. Opening a loaded camera can spoil the film.</span></label>
+        <label><input type="checkbox" autocomplete="off"><span><strong>Ask about conversions.</strong> External power adapters and film modifications can change what fits. Check the seller’s paperwork for details.</span></label>
+        <label><input type="checkbox" autocomplete="off"><span><strong>Check the power source.</strong> Inspect any accessible battery contacts for corrosion. For a rechargeable camera, ask to see it charge.</span></label>
+        <label><input type="checkbox" autocomplete="off"><span><strong>See a fresh print.</strong> Ask for a test shot with fresh film. Check that it ejects cleanly and develops evenly, then agree on what’s included.</span></label>
+      </div>
+    </section>
+    <section id="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Sources &amp; coverage</h2>
+      <p id="reviewed" data-coolcode-data-date></p>
+      <p>These recommendations cover selected unmodified instant cameras. A vintage <a href="https://support.polaroid.com/hc/en-us/articles/115012463128-Polaroid-600-series-cameras">Polaroid Sun 660</a> needs battery-equipped 600 film. A <a href="https://www.instax.com/mini_12/en/spec/">Fujifilm instax mini 12</a> takes mini film and two AA alkaline batteries. Check the label on your own pack for the frame count.</p>
+      <p><a href="https://support.polaroid.com/hc/en-us/articles/115012394347-What-film-do-I-use-with-Polaroid-cameras">Polaroid film guide</a> · <a href="https://www.fujifilm.com/ca/en/consumer/instax/film">Fujifilm Canada film guide</a> · <a href="https://support.polaroid.com/hc/en-us/articles/115012563988-Unsupported-Polaroid-cameras-and-film-formats">Discontinued Polaroid formats</a></p>
+      <p>Find older manuals on <a href="https://coolcode.ca/gearautopsy/manualshelf/">Manual Shelf</a>, record purchases in <a href="https://coolcode.ca/collectorcatalogue/">Collector Catalogue</a> or <a href="/photolab/#drop">edit a scan in Photo Lab</a>.</p>
+      <p class="small">The shutter draws illustrated scenes without using your camera. Your print choices, model search, prices and checklist stay in this tab. No entries are saved by the tool. Manufacturer links open external sites. CoolCode’s site search is separate from the model search.</p>
+    </section>
+    <!-- common-use-links -->
+  </main>
+  <footer><span>By Jeffrey Dyer</span><a href="{{SOURCE_URL}}">Source &amp; instructions</a>{{ISSUE_LINK}}</footer>
+</body>
+</html>

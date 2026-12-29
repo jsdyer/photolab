@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 190" preserveAspectRatio="xMidYMid slice">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1">
+   <stop stop-color="#793568"/><stop offset=".45" stop-color="#ff8058"/><stop offset=".7" stop-color="#ffdb62"/>
+  </linearGradient>
+  <linearGradient id="sea" x2="0" y2="1">
+   <stop stop-color="#f29a6a"/><stop offset="1" stop-color="#754064"/>
+  </linearGradient>
+  <path id="tree" d="M0 0l-4 16h2l-6 15h4l-8 16h10v7h4v-7h10L4 31h4L2 16h2z"/>
+ </defs>
+ <rect width="260" height="190" fill="url(#sky)"/>
+ <circle cx="128" cy="84" r="36" fill="#ffe088"/>
+ <path fill="#ffb26d" d="M35 74h92l-14-1-9-2-16 2-9-3-17 2zM157 56h66l-25-2-5-3-18 3z"/>
+ <path fill="#bd5462" d="M0 50l42 33 4-2 48 21 22-6 38 13 32-11 60-41 14-1v92H0z"/>
+ <path fill="#723460" d="M0 65l37 14 23 22 46 17 44 5 40-20 18-2 21-16 31 3v51H0z"/>
+ <path fill="url(#sea)" d="M0 122h260v68H0z"/>
+ <path stroke="#ffca82" stroke-width="2" d="M103 126h53m-48 4h30m-15 4h33m-57 3h41m-45 7h32m-14 4h59m-54 6h21m-9 6h43m-74 7h39"/>
+ <g fill="#342945"><path d="M0 87l28 7 29 29 39 7L0 139zM260 95l-48 21-48 9 96 1z"/>
+ <use href="#tree" x="50" y="75"/><use href="#tree" x="42" y="62"/><use href="#tree" x="213" y="66"/></g>
+ <g fill="#21192d"><path d="M0 190v-62l60 22 58 40zM260 190l-101-1 70-33 31-23z"/>
+ <use href="#tree" transform="translate(192 113) scale(1.5)"/><use href="#tree" x="173" y="133"/><use href="#tree" transform="translate(220 69) scale(2)"/><use href="#tree" transform="translate(70 84) scale(2)"/></g>
+</svg>

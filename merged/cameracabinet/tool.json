@@ -1,0 +1,39 @@
+{
+  "id": "cameracabinet",
+  "title": "Camera Cabinet",
+  "description": "Try a vintage shutter, find Polaroid or instax film and batteries, or price your prints.",
+  "category": "field-kit",
+  "tags": [
+    "photography",
+    "instant camera",
+    "Polaroid",
+    "instax",
+    "Fujifilm",
+    "film",
+    "battery",
+    "batteries",
+    "vintage",
+    "SX-70",
+    "600",
+    "cost per photo",
+    "used cameras",
+    "instant film",
+    "i-Type",
+    "SQUARE",
+    "WIDE",
+    "mini",
+    "counter game",
+    "Sun 660",
+    "photo road trip",
+    "film counter"
+  ],
+  "icon": "camera",
+  "url": "/cameracabinet/",
+  "source": "https://github.com/jsdyer/cameracabinet",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "reference",
+    "detail": "Manufacturer guides and manuals identify film and power requirements. Prices and missed shots come from you."
+  }
+}

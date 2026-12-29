@@ -1,0 +1,25 @@
+/* Step through the models on one cartridge without reopening the select. */
+.advance { display:flex; gap:.8rem; align-items:center; margin:.65rem 0; }
+.advance button { background:var(--night); color:var(--gold); width:46px; height:44px; font-size:1.25rem; padding:0; border:1px solid var(--line); }
+.advance button:hover { border-color:var(--gold); }
+#position { flex:1; color:var(--cream); text-align:center; font-weight:640; font-size:.93rem; font-variant-numeric:tabular-nums; }
+#model { scroll-margin-top:6rem; }
+.actions { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1rem; }
+.actions a, .actions button { font-size:.91rem; font-weight:740; min-height:44px; }
+.actions a { display:flex; align-items:center; text-underline-offset:.23rem; }
+#compatible { background:var(--ink); color:var(--cream); border-color:var(--ink); }
+#compatible:hover { background:#473b53; }
+#compatible:focus-visible { outline-color:var(--ink); }
+#cost { scroll-margin-top:1rem; }
+.prices { grid-template-rows:auto 1fr auto auto auto auto auto; }
+.film-strip { display:flex; gap:clamp(3px,.6vw,7px); margin:1rem 0 .1rem; color:var(--gold); }
+.alternative .film-strip { color:var(--peach); }
+.film-strip span { display:block; flex:1; max-width:24px; aspect-ratio:5/6; background:currentColor; border:2px solid var(--cream); border-bottom-width:5px; border-radius:1px; }
+.film-strip .missed { background:linear-gradient(135deg, transparent 45%,var(--caption) 45% 55%,transparent 55%); border-color:#ad9fb7; }
+.film-strip + p { margin:.45rem 0 0; }
+#keeper-chart { font-variant-numeric:tabular-nums; }
+.cost-line { display:flex; align-items:end; justify-content:space-between; flex-wrap:wrap; gap:.25rem .65rem; font-size:.92rem; margin-top:.7rem; }
+.track { border-radius:2px; background:#584d61; margin-top:.35rem; }
+.track div { height:.55rem; background:var(--gold); border-radius:2px; }
+#bar-b { background:var(--peach); }
+@media print { .actions, .film-strip, #keeper-chart { display:none; } }

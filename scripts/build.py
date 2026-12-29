@@ -9,8 +9,8 @@ target = ROOT / "dist"
 if target.exists():
     shutil.rmtree(target)
 shutil.copytree(ROOT / "web", target)
-for slug in ("printproof", "illusionlab"):
+for slug in ("printproof", "illusionlab", "cameracabinet"):
     section = ROOT / "merged" / slug
-    subprocess.run([sys.executable, str(section / "scripts/build.py")], check=True)
-    shutil.copytree(section / "dist", target / slug)
-print("Built Photo Lab, Print Proof and Illusion Lab.")
+    subprocess.run([sys.executable, "scripts/build.py"], cwd=section, check=True)
+    shutil.copytree(section / "dist", target / slug, ignore=shutil.ignore_patterns(".nojekyll"))
+print("Built Photo Lab, Print Proof, Illusion Lab and Camera Cabinet.")
