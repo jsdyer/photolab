@@ -24,6 +24,7 @@
           <div class="photo-tasks" role="group" aria-label="More Photo Lab tools">
             <a href="./illusionlab/">Plan an illusion</a>
             <a id="camera-cabinet" href="./cameracabinet/#counter=play" rel="noopener">Try a Polaroid shutter</a>
+            <a id="mark-photo" href="./thatone/">Mark a photo</a>
             <a href="./stamp-tray/">Stamp Tray</a>
             <a href="./printproof/">Print Proof</a>
           </div>
@@ -176,6 +177,11 @@
         <div class="row"><label>Batch output<select id="bulk-format"><option value="same">Keep JPEG / PNG format</option><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option></select></label><label class="check"><input id="neutral-names" type="checkbox" checked> Use neutral filenames</label><button id="bulk-clean" disabled>Prepare sanitized ZIP</button><button id="bulk-cancel" disabled>Cancel batch</button><button id="bulk-download" disabled>Download verified ZIP</button></div>
         <div class="table-scroll"><table><thead><tr><th>Input</th><th>Result</th><th>Output / reason</th></tr></thead><tbody id="bulk-results"></tbody></table></div>
       </section>
+    </section>
+    <section class="panel" aria-labelledby="share-pick">
+      <h2 id="share-pick">Which one do you mean?</h2>
+      <p><a href="./thatone/">Try That One with a sample shelf</a>. Pin your first pick, mark a backup and save the picture. To use an edit from Photo Lab, export it and choose that copy in That One. Your editor photos stay here.</p>
+      <p class="muted">Inviting someone opens a 15-minute session. A reduced photo and your choices travel through a relay when they join. Share the invitation privately.</p>
     </section>
     <details class="panel" id="about-exports"><summary>Privacy and export details</summary><p>Photo Lab inspects supported metadata containers and decodes pixels locally. Every clean export is scanned again before download. The check requires a complete JPEG/PNG structure with no EXIF, XMP, IPTC, comments/text, C2PA or unknown metadata containers. Basic image structure and colour/rendering parameters remain. It does not inspect visible personal information or steganography. JPEG fills transparent regions in white. Export dimensions are capped at 8,192 pixels per side and 24 megapixels. A JSON report may include sensitive GPS coordinates present in the original. <a href="https://www.w3.org/TR/png/">PNG specification</a> · <a href="https://spec.c2pa.org/specifications/specifications/2.3/specs/C2PA_Specification">C2PA specification</a>.</p></details>
     <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></small></p>

@@ -1,7 +1,7 @@
 {
   "id": "photolab",
   "title": "Photo Lab",
-  "description": "Plan a shot, find instant film, edit photos locally, inspect metadata, sample colours, measure stamps or preview prints.",
+  "description": "Plan a shot, check film, edit or inspect photos, mark your picks on a picture and preview prints.",
   "category": "field-kit",
   "tags": [
     "exif",
@@ -59,7 +59,17 @@
     "counter game",
     "Sun 660",
     "photo road trip",
-    "film counter"
+    "film counter",
+    "That One",
+    "thatone",
+    "choose",
+    "two phones",
+    "groceries",
+    "mark",
+    "shopping",
+    "annotations",
+    "sharing",
+    "pair"
   ],
   "icon": "camera",
   "url": "/photolab/",
@@ -68,7 +78,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Photos stay local. Checks cover exported metadata. Signatures stay unverified. Print Proof saves measured trim on request. Earthrise is from NASA. Illusion Lab models perspective. Camera Cabinet uses manufacturer guides and your film prices."
+    "detail": "Editing and marked copies stay local. Metadata checks do not verify signatures. That One shares a reduced photo and picks only in a live session. Print Proof can save trim. Earthrise comes from NASA. Camera Cabinet uses manufacturer guides."
   },
   "use_cases": [
     {
@@ -78,6 +88,10 @@
     {
       "path": "cameracabinet/",
       "title": "Try a Polaroid Sun 660 film counter"
+    },
+    {
+      "path": "thatone/",
+      "title": "Mark a first pick and a backup on a photo"
     }
   ]
 }

@@ -1,0 +1,26 @@
+{
+  "id": "thatone",
+  "title": "That One",
+  "description": "Mark the exact item in a photo, pick a backup and send your choice to someone else.",
+  "category": "projects",
+  "tags": [
+    "photo",
+    "choose",
+    "two phones",
+    "groceries",
+    "mark",
+    "shopping",
+    "annotations",
+    "sharing",
+    "pair"
+  ],
+  "icon": "messages-square",
+  "url": "/thatone/",
+  "source": "https://github.com/jsdyer/thatone",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "local",
+    "detail": "Mark a picture on this device. An optional two-person session sends a reduced photo and selections through a relay."
+  }
+}

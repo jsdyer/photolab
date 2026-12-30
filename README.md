@@ -1,14 +1,15 @@
 # Photo Lab
 
-[Open Photo Lab](https://coolcode.ca/photolab/) to inventory, inspect, edit and sanitize photos on your device. No file upload, external image service, account or API key is used.
+[Open Photo Lab](https://coolcode.ca/photolab/) to inventory, inspect, edit and sanitize photos on your device. The editor works locally. The separate That One activity offers optional live sharing. You select a photo there and invite a second person before any picture is sent.
 
 <!-- coolcode:guide -->
-Open JPEG or PNG photos to inspect EXIF, GPS, text and other metadata in the Privacy desk. Edit a selected photo, then export a copy: Photo Lab re-inspects the actual output and compares its SHA-256 and metadata with the original. For a group of photos, prepare a verified ZIP with neutral filenames. HEIC is identified but cannot be edited or sanitized here.
+Open JPEG or PNG photos to inspect EXIF, GPS, text and other metadata in the Privacy desk. Edit a selected photo, then export a copy. Photo Lab re-inspects the actual output and compares its SHA-256 and metadata with the original. For a group of photos, prepare a verified ZIP with neutral filenames. HEIC is identified but cannot be edited or sanitized here.
 Tap the original photo to sample a colour. Open the Art Timeline link to find three public-domain paintings from different decades. Only the six hex digits travel in the link.
 In Stamp Tray, open the two Langley Prairie cancellations in Postmark Places. The name moved to a different office between May 15 and May 17, 1911. Scan your own stamps with a ruler or print an inventory of the six illustrations.
 Try the 5 × 7 frame and choose Check print borders. The crop and colours carry into Print Proof. Enter the measured trim from your lab or load a saved lab preset.
 Open Illusion Lab and line up a distant lighthouse with your hand. Double the distance to the lighthouse, then use Move prop to restore the effect. After the shoot, open the photo in the editor.
 In Camera Cabinet, try the Polaroid Sun 660 shutter. See why the film counter can show two when the pack is empty. Look up your camera to check the film, battery and cost per print.
+In That One, pick two jars on the practice shelf and try Sold out. Save the marked picture locally or invite someone to pick from your own photo. Only a live session sends a reduced photo and choices through a relay.
 <!-- /coolcode:guide -->
 
 ## Illusion Lab
@@ -111,3 +112,17 @@ Maintain this section in `merged/cameracabinet/`. The host publishes this sectio
 (cd merged/cameracabinet && node --test tests/*.test.mjs && python3 -m unittest discover -s tests && python3 scripts/build.py && python3 tests/browser_smoke.py)
 python3 scripts/build.py
 ```
+
+## That One
+
+[Open That One](https://coolcode.ca/photolab/thatone/) · [Source, inputs and refresh instructions](merged/thatone/README.md) · [Original revision](https://github.com/jsdyer/thatone/tree/0a0801132b4faceff38a0a0a0f8b0636acd0ecb8)
+
+Maintain this section in `merged/thatone/`. A push to the parent repository’s main branch publishes this section alongside the other tools. Old URLs under `/thatone/` redirect to their matching paths under `/photolab/thatone/`. The section keeps its original measurement ID, which rolls into Photo Lab totals.
+
+```sh
+(cd merged/thatone && node --test tests/*.test.mjs && python3 -m unittest discover -s tests && python3 scripts/build.py && python3 tests/browser_smoke.py)
+python3 scripts/build.py
+python3 -m unittest discover -s tests -p test_thatone_section.py
+```
+
+The editor does not hand a selected image to That One. Choose a picture again in the marking tool. The [optional relay](merged/thatone/relay/) uses the same origin and protocol. Deploy it separately only for a relay change. The static build never deploys the relay.
